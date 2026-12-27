@@ -82,6 +82,7 @@ input[type=text]{width:100%;padding:11px;border-radius:11px;border:1px solid #cf
 .histEntry{background:#fff;border:1px solid #e0e9da;border-radius:14px;padding:12px;margin-top:9px}
 footer{text-align:center;font-size:11.5px;color:#7a8a7d;padding:16px;line-height:1.8}footer a{color:#14532d}
 .hidden{display:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:#14532d;color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px #14532d55;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap}.toast.on{opacity:1;transform:translateX(-50%)}
 @media(min-width:680px){#notes,#coins{grid-template-columns:1fr 1fr}.wrap{padding:14px}}
 @media(max-width:520px){.sub{display:none}h1{font-size:18px;white-space:nowrap}.lang button{padding:6px 8px;font-size:12px}.motif{display:none}}
 @media(max-width:380px){.logo{width:36px;height:36px;font-size:19px}h1{font-size:16px}.lang button{padding:6px 6px;font-size:11px}header{gap:7px}.noteArt{width:102px}.denom{font-size:21px}.qty input{width:44px}.qchip{padding:7px 8px}h1{font-size:18px}.sub{display:none}}
@@ -124,6 +125,7 @@ footer{text-align:center;font-size:11.5px;color:#7a8a7d;padding:16px;line-height
 <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:support@salonking.in">Contact</a><br>
 <a href="https://pdfviewer.neosell.in/">PDF Viewer</a> · <a href="https://khatabook.neosell.in/">Khata Book</a> · <a href="https://fileviewer.neosell.in/">Design File Viewer</a> · <a href="https://cricket.neosell.in/">Apna Cricket</a></footer>
 </div>
+<div class="toast" id="toast"></div>
 <div class="bottomBar"><div><div class="gt" id="gtLabel">GRAND TOTAL</div><div class="amt" id="grand">₹0</div><div class="words" id="words"></div></div>
 <button onclick="showTab('receipt')" data-i="receiptBtn">Receipt →</button></div>
 <script>
@@ -133,9 +135,9 @@ function nativeCall(action,data){
  return false}
 const NOTES=[[500,'#b8ab98','Red Fort · लाल किला','पाँच सौ रुपये'],[200,'#f2a93b','Sanchi Stupa · साँची स्तूप','दो सौ रुपये'],[100,'#b7a6e8','Rani ki Vav · रानी की वाव','एक सौ रुपये'],[50,'#6ec6e8','Hampi Chariot · हम्पी रथ','पचास रुपये'],[20,'#8fd07a','Ellora Caves · एलोरा गुफाएँ','बीस रुपये'],[10,'#c99a68','Konark Sun Temple · कोणार्क','दस रुपये'],[5,'#7fc98a','Field · खेत','पाँच रुपये']];
 const COINS=[[20,'#e5c07b','बीस रुपये'],[10,'#e8d28a','दस रुपये'],[5,'#d9d9d9','पाँच रुपये'],[2,'#cfcfcf','दो रुपये'],[1,'#c4c4c4','एक रुपया']];
-const I={en:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Save count & make receipt',share:'Share',print:'Print / PDF',receiptBtn:'Receipt →',empty:'Tap a note picture = +1 note',noHist:'No saved counts yet.',bundle:'+ Bundle (100)'},
-hi:{tag:'भारतीय नोट व सिक्के गिनती · रसीद प्रिंट / शेयर',count:'गिनती',receipt:'रसीद',history:'इतिहास',tray:'कैश ट्रे',notes:'नोट',coins:'सिक्के',clear:'सब साफ़',details:'विवरण',save:'गिनती सेव करें व रसीद बनाएँ',share:'शेयर',print:'प्रिंट / PDF',receiptBtn:'रसीद →',empty:'नोट की फोटो पर टैप = +1 नोट',noHist:'अभी कोई सेव गिनती नहीं है।',bundle:'+ बंडल (100)'},
-hinglish:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Count save karo & receipt banao',share:'Share',print:'Print / PDF',receiptBtn:'Receipt →',empty:'Note ki photo par tap = +1 note',noHist:'Abhi koi saved count nahi hai.',bundle:'+ Bundle (100)'}};
+const I={en:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Save count & make receipt',share:'Share',print:'Print / PDF',receiptBtn:'Save & Receipt →',empty:'Tap a note picture = +1 note',noHist:'No saved counts yet. Count, then tap Save & Receipt — history saves automatically.',saved:'✓ Saved in History',bundle:'+ Bundle (100)'},
+hi:{tag:'भारतीय नोट व सिक्के गिनती · रसीद प्रिंट / शेयर',count:'गिनती',receipt:'रसीद',history:'इतिहास',tray:'कैश ट्रे',notes:'नोट',coins:'सिक्के',clear:'सब साफ़',details:'विवरण',save:'गिनती सेव करें व रसीद बनाएँ',share:'शेयर',print:'प्रिंट / PDF',receiptBtn:'सेव व रसीद →',empty:'नोट की फोटो पर टैप = +1 नोट',noHist:'अभी कोई सेव गिनती नहीं है। गिनती करके सेव व रसीद दबाएँ — इतिहास अपने आप सेव होगा।',saved:'✓ इतिहास में सेव हो गया',bundle:'+ बंडल (100)'},
+hinglish:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Count save karo & receipt banao',share:'Share',print:'Print / PDF',receiptBtn:'Save & Receipt →',empty:'Note ki photo par tap = +1 note',noHist:'Abhi koi saved count nahi hai. Count karke Save & Receipt dabao — history apne aap save hogi.',saved:'✓ History me save ho gaya',bundle:'+ Bundle (100)'}};
 let lang=localStorage.getItem('cc-lang-v2')||'en';if(!I[lang])lang='en';
 let coinsOn=true;const qty={};let receiptNo='DRAFT';
 const fmt=n=>'₹'+n.toLocaleString('en-IN');
@@ -169,7 +171,7 @@ ${q?`<button class="qchip" onclick="setQ(${d},0,1)">×0</button>`:''}</div></div
 calc()}
 function add(d,delta,coin){const k=key(d,coin);qty[k]=Math.max(0,(qty[k]||0)+delta);if(navigator.vibrate)navigator.vibrate(10);build()}
 function setQ(d,v,coin){qty[key(d,coin)]=Math.max(0,parseInt(v)||0);build()}
-function clearAll(){Object.keys(qty).forEach(k=>qty[k]=0);receiptNo='DRAFT';build()}
+function clearAll(){Object.keys(qty).forEach(k=>qty[k]=0);receiptNo='DRAFT';lastSavedSig='';build()}
 function toggleCoins(){coinsOn=!coinsOn;document.getElementById('coinsWrap').classList.toggle('hidden',!coinsOn);document.getElementById('coinToggle').textContent='Coins: '+(coinsOn?'ON':'OFF');calc()}
 function calc(){const{t,p}=total();
 document.getElementById('grand').textContent=fmt(t);
@@ -264,19 +266,40 @@ alert('Receipt image download ho gayi — WhatsApp me photo attach karke bhej de
 function downloadImage(){makeReceiptCanvas().toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='currency-counter-receipt.png';a.click()},'image/png')}
 function downloadCSV(){const csv='Denomination,Count,Amount\n'+lines().map(l=>`"${l.label}",${l.q},${l.amt}`).join('\n');
 if(nativeCall('shareCsv',csv))return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='currency-counter-receipt.csv';a.click()}
-function saveCount(){const{t,p}=total();if(!t){alert(I[lang].empty);return}
-const hist=JSON.parse(localStorage.getItem('cc-history')||'[]');
-receiptNo='CC-'+Date.now().toString().slice(-6);
-hist.unshift({no:receiptNo,at:new Date().toISOString(),total:t,pieces:p,from:document.getElementById('receivedFrom').value,purpose:document.getElementById('purpose').value,qty:{...qty}});
-localStorage.setItem('cc-history',JSON.stringify(hist));renderReceipt();showTab('receipt')}
-function renderHistory(){const hist=JSON.parse(localStorage.getItem('cc-history')||'[]');
-document.getElementById('histList').innerHTML=hist.length?hist.map((h,i)=>`<div class="histEntry"><b>${h.from||h.no}</b> · ${new Date(h.at).toLocaleString('en-IN')}<br>
-<span style="color:#5b6b5f">${h.purpose||''} ${h.no}</span><div style="float:right;font-weight:900;color:#14532d">${fmt(h.total)}<br><small>${h.pieces} pieces</small></div>
+let lastSavedSig='';
+function sigOf(q,from,purpose){return JSON.stringify([Object.keys(q).filter(k=>q[k]>0).sort().map(k=>[k,q[k]]),from||'',purpose||''])}
+function histRead(){let hist=[];try{hist=JSON.parse(localStorage.getItem('cc-history')||'[]')}catch(e){hist=[]}
+if(!Array.isArray(hist))hist=[];
+// Purani key se history migrate karo (agar kabhi doosri key me save hui ho)
+['cc_history','ccHistory','currency-counter-history','currencyCounterHistory'].forEach(k=>{try{const old=JSON.parse(localStorage.getItem(k)||'[]');
+if(Array.isArray(old)&&old.length){old.forEach(h=>{if(h&&!hist.some(x=>x.no===h.no&&x.at===h.at))hist.push(h)});
+hist.sort((a,b)=>new Date(b.at)-new Date(a.at));localStorage.setItem('cc-history',JSON.stringify(hist));localStorage.removeItem(k)}}catch(e){}});
+return hist}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
+// Receipt khulte hi count History me auto-save — Save button dhoondhna nahi padega.
+// Wahi count dobara khule to duplicate entry nahi banti (signature check).
+function ensureSaved(){const{t,p}=total();if(!t)return false;
+const from=document.getElementById('receivedFrom').value,purpose=document.getElementById('purpose').value;
+const sig=sigOf(qty,from,purpose);if(sig===lastSavedSig)return false;
+const hist=histRead();receiptNo='CC-'+Date.now().toString().slice(-6);
+hist.unshift({no:receiptNo,at:new Date().toISOString(),total:t,pieces:p,from,purpose,qty:{...qty}});
+try{localStorage.setItem('cc-history',JSON.stringify(hist))}catch(e){}
+lastSavedSig=sig;toast(I[lang].saved);return true}
+function saveCount(){const{t}=total();if(!t){alert(I[lang].empty);return}
+ensureSaved();renderReceipt();showTab('receipt')}
+function renderHistory(){const hist=histRead();
+document.getElementById('histList').innerHTML=hist.length?hist.map((h,i)=>`<div class="histEntry"><b>${esc(h.from||h.no)}</b> · ${new Date(h.at).toLocaleString('en-IN')}<br>
+<span style="color:#5b6b5f">${esc(h.purpose||'')} ${esc(h.no)}</span><div style="float:right;font-weight:900;color:#14532d">${fmt(h.total)}<br><small>${h.pieces} pieces</small></div>
 <div style="clear:both;margin-top:8px"><button class="qchip" onclick="loadHist(${i})">Load</button> <button class="qchip" onclick="delHist(${i})">Delete</button></div></div>`).join('')
 :`<div class="card">${I[lang].noHist}</div>`}
-function loadHist(i){const h=JSON.parse(localStorage.getItem('cc-history')||'[]')[i];Object.keys(qty).forEach(k=>qty[k]=0);Object.assign(qty,h.qty);receiptNo=h.no;build();showTab('count')}
-function delHist(i){const hist=JSON.parse(localStorage.getItem('cc-history')||'[]');hist.splice(i,1);localStorage.setItem('cc-history',JSON.stringify(hist));renderHistory()}
-function showTab(tab){['count','receipt','history'].forEach(x=>{document.getElementById('view-'+x).classList.toggle('hidden',x!==tab);document.getElementById('tab-'+x).classList.toggle('on',x===tab)});
+function loadHist(i){const h=histRead()[i];if(!h)return;Object.keys(qty).forEach(k=>qty[k]=0);Object.assign(qty,h.qty);
+document.getElementById('receivedFrom').value=h.from||'';document.getElementById('purpose').value=h.purpose||'';
+receiptNo=h.no;lastSavedSig=sigOf(qty,h.from,h.purpose);build();showTab('count')}
+function delHist(i){const hist=histRead();const gone=hist.splice(i,1)[0];
+try{localStorage.setItem('cc-history',JSON.stringify(hist))}catch(e){}
+if(gone&&gone.no===receiptNo)lastSavedSig='';renderHistory()}
+function showTab(tab){if(tab==='receipt')ensureSaved();
+['count','receipt','history'].forEach(x=>{document.getElementById('view-'+x).classList.toggle('hidden',x!==tab);document.getElementById('tab-'+x).classList.toggle('on',x===tab)});
 if(tab==='history')renderHistory();if(tab==='receipt')renderReceipt();window.scrollTo({top:0,behavior:'smooth'})}
 function setLang(l){lang=l;localStorage.setItem('cc-lang-v2',l);['en','hi','hinglish'].forEach(x=>document.getElementById('l-'+x).classList.toggle('on',x===l));
 document.querySelectorAll('[data-i]').forEach(el=>{const k=el.getAttribute('data-i');if(I[lang][k])el.textContent=I[lang][k]});build()}
