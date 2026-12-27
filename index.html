@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Currency Counter Online Free — Count Indian Notes & Coins | NeoSell</title>
 <meta name="description" content="Free online currency counter for Indian rupees. Count ₹500, ₹200, ₹100 notes and coins, bundle of 100, cash tray, receipt, history, amount in words. No account needed. By NeoSell.">
 <link rel="canonical" href="https://currencycounter.neosell.in/">
 <meta property="og:title" content="Currency Counter Online Free | NeoSell"><meta property="og:description" content="Count Indian notes & coins free. Cash tray, receipt, history, amount in words."><meta property="og:url" content="https://currencycounter.neosell.in/"><meta property="og:type" content="website">
-<link rel="icon" href="/icon.svg">
+<link rel="icon" href="icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Counter","url":"https://currencycounter.neosell.in/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NeoSell","url":"https://neosell.in/"}}</script>
 <style>
 *{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f0;color:#14261a;padding-bottom:82px}
-.wrap{max-width:880px;margin:0 auto;padding:10px}
-header{display:flex;gap:9px;align-items:center}.logo{width:42px;height:42px;border-radius:12px;background:#14532d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:none}
+.wrap{max-width:880px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 10px 10px}
+header{display:flex;gap:9px;align-items:center}.logo{width:44px;height:44px;border-radius:12px;flex:none;object-fit:cover;box-shadow:0 2px 8px #370d5d33}
 h1{font-size:20px;color:#14532d;line-height:1.1}.sub{font-size:11px;color:#5b6b5f;margin-top:2px}
 .verChip{display:inline-block;background:#14532d;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;vertical-align:middle;letter-spacing:.2px}
 .updateBar{display:none;align-items:center;gap:9px;background:#fff8e6;border:1.5px solid #f59e0b;border-radius:13px;padding:9px 12px;margin-top:9px;font-size:13.5px;font-weight:700;color:#5c3d00}
@@ -55,11 +55,12 @@ input[type=text]{width:100%;padding:11px;border-radius:11px;border:1px solid #cf
 .bigBtn.orange{background:#d97706}
 .bottomBar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dfe9d8;padding:8px 14px calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:11px;z-index:9}
 .bottomBar .gt{font-size:9.5px;letter-spacing:.5px;color:#5b6b5f;font-weight:800;white-space:nowrap}.bottomBar .amt{font-size:25px;font-weight:900;color:#14532d;line-height:1}.bottomBar .words{font-size:11px;color:#41544a}
+.voiceBtn{margin-left:2px!important;background:#e7f2e2!important;color:#14532d!important;border:1.5px solid #b9c9b4!important;border-radius:50%!important;width:42px;height:42px;padding:0!important;font-size:19px!important;display:flex;align-items:center;justify-content:center;flex:none}.voiceBtn.speaking{background:#14532d!important;color:#fff!important}
 .bottomBar button{margin-left:auto;background:#d97706;color:#fff;border:0;border-radius:12px;padding:12px 17px;font-size:15px;font-weight:800;cursor:pointer;flex:none}
 .receipt{background:#fff;border:1px solid #d9e6d2;border-radius:18px;overflow:hidden;margin-top:10px;box-shadow:0 8px 28px #14532d1f}
 .rcHead{background:linear-gradient(135deg,#0b3d20,#14532d 55%,#1d7a44);color:#fff;padding:16px 16px 13px;text-align:center;position:relative}
 .rcHead:before{content:"₹";position:absolute;right:8px;top:-22px;font-size:96px;font-weight:900;opacity:.12}
-.rcLogo{width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:#fff;color:#14532d;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900;box-shadow:0 3px 10px #0003}
+.rcLogo{width:52px;height:52px;margin:0 auto 6px;border-radius:14px;object-fit:cover;box-shadow:0 3px 10px #0003;display:block}
 .rcHead h3{font-size:23px;letter-spacing:.3px}.rcHead .c{font-size:12.5px;opacity:.92;margin-top:2px}
 .rcPill{display:inline-block;margin-top:9px;background:#f59e0b;color:#231400;font-size:11px;font-weight:900;letter-spacing:2px;padding:4px 14px;border-radius:999px}
 .rcBody{padding:13px 15px 15px}
@@ -94,7 +95,7 @@ footer{text-align:center;font-size:11.5px;color:#7a8a7d;padding:16px;line-height
 @media(max-width:380px){.logo{width:36px;height:36px;font-size:19px}h1{font-size:16px}.lang button{padding:6px 6px;font-size:11px}header{gap:7px}.noteArt{width:102px}.denom{font-size:21px}.qty input{width:44px}.qchip{padding:7px 8px}h1{font-size:18px}}
 @media print{body{background:#fff;padding:0}.wrap>*{display:none!important}.bottomBar,.waModal,.updateBar{display:none!important}#view-receipt{display:block!important}#view-receipt .actGrid{display:none!important}#receipt-print{display:block!important}.receipt{box-shadow:none;margin:0}}
 </style></head><body><div class="wrap">
-<header><div class="logo">₹</div><div><h1>Currency Counter</h1><div class="sub"><span class="verChip" id="verChip">v1.6 (7)</span> <span class="tagText" data-i="tag">India notes & coins counting · receipt print / share</span></div></div>
+<header><img class="logo" src="icon.png" alt="Currency Counter logo"><div><h1>Currency Counter</h1><div class="sub"><span class="verChip" id="verChip">v1.7 (8)</span> <span class="tagText" data-i="tag">India notes & coins counting · receipt print / share</span></div></div>
 <div class="lang"><button id="l-en" class="on" onclick="setLang('en')">EN</button><button id="l-hi" onclick="setLang('hi')">हिंदी</button><button id="l-hinglish" onclick="setLang('hinglish')">Hinglish</button></div></header>
 <div class="updateBar" id="updateBar" role="alert"><span class="ubText" id="updateText">New update available</span><button onclick="applyUpdate()" data-i="refreshNow">Refresh</button><button class="ubClose" onclick="dismissUpdate()" aria-label="Dismiss">✕</button></div>
 <div class="ads"><div class="adtrack" id="adtrack">
@@ -117,24 +118,24 @@ footer{text-align:center;font-size:11.5px;color:#7a8a7d;padding:16px;line-height
 </section>
 
 <section id="view-receipt" class="hidden"><div id="receipt-print"></div>
-<div class="actGrid"><button class="wa" onclick="openWA()">WhatsApp par bhejo</button><button onclick="shareReceipt()" data-i="share">Share</button>
-<button onclick="printReceipt()" data-i="print">Print / PDF</button><button onclick="downloadImage()">Download Image</button>
-<button onclick="downloadCSV()" style="grid-column:1/-1">Download CSV</button></div></section>
+<div class="actGrid"><button class="wa" onclick="openWA()" data-i="waSend">Send on WhatsApp</button><button onclick="shareReceipt()" data-i="share">Share</button>
+<button onclick="printReceipt()" data-i="print">Print / PDF</button><button onclick="downloadImage()" data-i="dlImg">Download Image</button>
+<button onclick="downloadCSV()" style="grid-column:1/-1" data-i="dlCsv">Download CSV</button></div></section>
 <div id="waModal" class="waModal hidden" onclick="if(event.target===this)closeWA()"><div class="waSheet">
-<h3>WhatsApp par kaise bhejein?</h3><p>Receipt do tarah se bhej sakte hain — ek chunein:</p>
-<button class="waOpt" onclick="shareWAText()"><span class="ic">T</span><span><b>Text ke roop me</b><small>Saada text message — copy/forward aasan</small></span></button>
-<button class="waOpt img" onclick="shareWAImage()"><span class="ic">₹</span><span><b>Receipt ki Image</b><small>Print wala sundar format — photo ki tarah jayega</small></span></button>
-<button class="waCancel" onclick="closeWA()">Cancel</button></div></div>
+<h3 data-i="waTitle">How to send on WhatsApp?</h3><p data-i="waSub">Choose one way to send the receipt:</p>
+<button class="waOpt" onclick="shareWAText()"><span class="ic">T</span><span><b data-i="waText">As text</b><small data-i="waTextSub">Simple text message — easy to copy/forward</small></span></button>
+<button class="waOpt img" onclick="shareWAImage()"><span class="ic">₹</span><span><b data-i="waImg">Receipt image</b><small data-i="waImgSub">Print-style format — sent like a photo</small></span></button>
+<button class="waCancel" onclick="closeWA()" data-i="cancel">Cancel</button></div></div>
 
 <section id="view-history" class="hidden"><div id="histList"></div></section>
 
 <footer>Currency Counter · Salon King / Neha NX, Ambikapur · <a href="https://neosell.in/">By NeoSell</a><br>
-<span class="verFoot" id="verFoot">Version 1.6 · Code 7</span> · <button class="checkUpdBtn" onclick="checkUpdate(true)" data-i="checkUpdate">Check for updates</button><br>
+<span class="verFoot" id="verFoot">Version 1.7 · Code 8</span> · <button class="checkUpdBtn" onclick="checkUpdate(true)" data-i="checkUpdate">Check for updates</button><br>
 <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:support@salonking.in">Contact</a><br>
 <a href="https://pdfviewer.neosell.in/">PDF Viewer</a> · <a href="https://khatabook.neosell.in/">Khata Book</a> · <a href="https://fileviewer.neosell.in/">Design File Viewer</a> · <a href="https://cricket.neosell.in/">Apna Cricket</a></footer>
 </div>
 <div class="toast" id="toast"></div>
-<div class="bottomBar"><div><div class="gt"><span id="gtLabel">GRAND TOTAL</span> · <span id="verBar">v1.6 (7)</span></div><div class="amt" id="grand">₹0</div><div class="words" id="words"></div></div>
+<div class="bottomBar"><div><div class="gt"><span id="gtLabel">GRAND TOTAL</span> · <span id="verBar">v1.7 (8)</span></div><div style="display:flex;align-items:center;gap:8px"><div class="amt" id="grand">₹0</div><button class="voiceBtn" id="voiceBtn" onclick="speakTotal()" aria-label="Listen to total" title="Listen to total">🔊</button></div><div class="words" id="words"></div></div>
 <button onclick="showTab('receipt')" data-i="receiptBtn">Receipt →</button></div>
 <script>
 function nativeCall(action,data){
@@ -143,9 +144,9 @@ function nativeCall(action,data){
  return false}
 const NOTES=[[500,'#b8ab98','Red Fort · लाल किला','पाँच सौ रुपये'],[200,'#f2a93b','Sanchi Stupa · साँची स्तूप','दो सौ रुपये'],[100,'#b7a6e8','Rani ki Vav · रानी की वाव','एक सौ रुपये'],[50,'#6ec6e8','Hampi Chariot · हम्पी रथ','पचास रुपये'],[20,'#8fd07a','Ellora Caves · एलोरा गुफाएँ','बीस रुपये'],[10,'#c99a68','Konark Sun Temple · कोणार्क','दस रुपये'],[5,'#7fc98a','Field · खेत','पाँच रुपये']];
 const COINS=[[20,'#e5c07b','बीस रुपये'],[10,'#e8d28a','दस रुपये'],[5,'#d9d9d9','पाँच रुपये'],[2,'#cfcfcf','दो रुपये'],[1,'#c4c4c4','एक रुपया']];
-const I={en:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Save count & make receipt',share:'Share',print:'Print / PDF',receiptBtn:'Save & Receipt →',empty:'Tap a note picture = +1 note',noHist:'No saved counts yet. Count, then tap Save & Receipt — history saves automatically.',saved:'✓ Saved in History',bundle:'+ Bundle (100)',refreshNow:'Refresh',checkUpdate:'Check for updates',updAvail:'New update available',upToDate:'✓ You are on the latest version',updFail:'Update check failed — internet check karein'},
-hi:{tag:'भारतीय नोट व सिक्के गिनती · रसीद प्रिंट / शेयर',count:'गिनती',receipt:'रसीद',history:'इतिहास',tray:'कैश ट्रे',notes:'नोट',coins:'सिक्के',clear:'सब साफ़',details:'विवरण',save:'गिनती सेव करें व रसीद बनाएँ',share:'शेयर',print:'प्रिंट / PDF',receiptBtn:'सेव व रसीद →',empty:'नोट की फोटो पर टैप = +1 नोट',noHist:'अभी कोई सेव गिनती नहीं है। गिनती करके सेव व रसीद दबाएँ — इतिहास अपने आप सेव होगा।',saved:'✓ इतिहास में सेव हो गया',bundle:'+ बंडल (100)',refreshNow:'रिफ्रेश',checkUpdate:'अपडेट देखें',updAvail:'नया अपडेट उपलब्ध है',upToDate:'✓ आप नवीनतम वर्जन पर हैं',updFail:'अपडेट जांच नहीं हो पाई — इंटरनेट देखें'},
-hinglish:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Count save karo & receipt banao',share:'Share',print:'Print / PDF',receiptBtn:'Save & Receipt →',empty:'Note ki photo par tap = +1 note',noHist:'Abhi koi saved count nahi hai. Count karke Save & Receipt dabao — history apne aap save hogi.',saved:'✓ History me save ho gaya',bundle:'+ Bundle (100)',refreshNow:'Refresh',checkUpdate:'Check for updates',updAvail:'New update available hai',upToDate:'✓ Aap latest version par hain',updFail:'Update check nahi ho paya — internet check karo'}};
+const I={en:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Save count & make receipt',share:'Share',print:'Print / PDF',receiptBtn:'Save & Receipt →',empty:'Tap a note picture = +1 note',noHist:'No saved counts yet. Count, then tap Save & Receipt — history saves automatically.',saved:'✓ Saved in History',bundle:'+ Bundle (100)',refreshNow:'Refresh',checkUpdate:'Check for updates',updAvail:'New update available',upToDate:'✓ You are on the latest version',updFail:'Update check failed — please check internet',waSend:'Send on WhatsApp',dlImg:'Download Image',dlCsv:'Download CSV',waTitle:'How to send on WhatsApp?',waSub:'Choose one way to send the receipt:',waText:'As text',waTextSub:'Simple text message — easy to copy/forward',waImg:'Receipt image',waImgSub:'Print-style format — sent like a photo',cancel:'Cancel',listen:'Listen to total'},
+hi:{tag:'भारतीय नोट व सिक्के गिनती · रसीद प्रिंट / शेयर',count:'गिनती',receipt:'रसीद',history:'इतिहास',tray:'कैश ट्रे',notes:'नोट',coins:'सिक्के',clear:'सब साफ़',details:'विवरण',save:'गिनती सेव करें व रसीद बनाएँ',share:'शेयर',print:'प्रिंट / PDF',receiptBtn:'सेव व रसीद →',empty:'नोट की फोटो पर टैप = +1 नोट',noHist:'अभी कोई सेव गिनती नहीं है। गिनती करके सेव व रसीद दबाएँ — इतिहास अपने आप सेव होगा।',saved:'✓ इतिहास में सेव हो गया',bundle:'+ बंडल (100)',refreshNow:'रिफ्रेश',checkUpdate:'अपडेट देखें',updAvail:'नया अपडेट उपलब्ध है',upToDate:'✓ आप नवीनतम वर्जन पर हैं',updFail:'अपडेट जांच नहीं हो पाई — इंटरनेट देखें',waSend:'WhatsApp पर भेजें',dlImg:'इमेज डाउनलोड करें',dlCsv:'CSV डाउनलोड करें',waTitle:'WhatsApp पर कैसे भेजें?',waSub:'रसीद भेजने का एक तरीका चुनें:',waText:'टेक्स्ट के रूप में',waTextSub:'सादा टेक्स्ट मैसेज — कॉपी/फॉरवर्ड आसान',waImg:'रसीद की इमेज',waImgSub:'प्रिंट वाला सुंदर फॉर्मेट — फोटो की तरह जाएगा',cancel:'रद्द करें',listen:'कुल राशि सुनें'},
+hinglish:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Count save karo & receipt banao',share:'Share',print:'Print / PDF',receiptBtn:'Save & Receipt →',empty:'Note ki photo par tap = +1 note',noHist:'Abhi koi saved count nahi hai. Count karke Save & Receipt dabao — history apne aap save hogi.',saved:'✓ History me save ho gaya',bundle:'+ Bundle (100)',refreshNow:'Refresh',checkUpdate:'Check for updates',updAvail:'New update available hai',upToDate:'✓ Aap latest version par hain',updFail:'Update check nahi ho paya — internet check karo',waSend:'WhatsApp par bhejo',dlImg:'Image download karo',dlCsv:'CSV download karo',waTitle:'WhatsApp par kaise bhejein?',waSub:'Receipt do tarah se bhej sakte hain — ek chunein:',waText:'Text ke roop me',waTextSub:'Saada text message — copy/forward aasan',waImg:'Receipt ki Image',waImgSub:'Print wala sundar format — photo ki tarah jayega',cancel:'Cancel',listen:'Total suno'}};
 let lang=localStorage.getItem('cc-lang-v2')||'en';if(!I[lang])lang='en';
 let coinsOn=true;const qty={};let receiptNo='DRAFT';
 const fmt=n=>'₹'+n.toLocaleString('en-IN');
@@ -159,6 +160,24 @@ function wordsHI(n){const o=['','एक','दो','तीन','चार','प�
 const two=x=>o[x];const three=x=>(Math.floor(x/100)?o[Math.floor(x/100)]+' सौ'+(x%100?' ':''):'')+(x%100?two(x%100):'');
 if(!n)return'शून्य';let s='';const cr=Math.floor(n/1e7),lk=Math.floor(n/1e5)%100,th=Math.floor(n/1e3)%100,r=n%1000;
 if(cr)s+=three(cr)+' करोड़ ';if(lk)s+=two(lk)+' लाख ';if(th)s+=two(th)+' हज़ार ';if(r)s+=three(r);return s.trim()}
+
+function wordsHING(n){const o=['','ek','do','teen','chaar','paanch','chhah','saat','aath','nau','das','gyarah','baarah','terah','chaudah','pandrah','solah','satrah','atharah','unnees','bees','ikkees','baees','teis','chaubees','pachchees','chhabbees','sattaees','atthaees','untees','tees','ikteees','battees','taintees','chauntees','paintees','chhattees','saintees','adtees','untaalees','chaalees','iktaalees','bayaalees','taintaalees','chavaalees','paintaalees','chhiyaalees','saintaalees','adtaalees','unchaas','pachaas','ikyaavan','baavan','tirepan','chauvan','pachpan','chhappan','sattaavan','atthaavan','unsath','saath','iksath','baasath','tiresath','chaunsath','painsath','chhiyaasath','sadsath','adsaath','unhattar','sattar','ikhattar','bahattar','tihattar','chauhattar','pachhattar','chhihattar','sathattar','athhattar','unaasi','assi','ikyaasi','bayaasi','tiraasi','chauraasi','pachaasi','chhiyaasi','sattaasi','athhaasi','navaasi','nabbe','ikyaanve','baanve','tiraanve','chauraanve','pachaanve','chhiyaanve','sattaanve','athaanve','ninyaanve'];
+const two=x=>o[x];const three=x=>(Math.floor(x/100)?o[Math.floor(x/100)]+' sau'+(x%100?' ':''):'')+(x%100?two(x%100):'');
+if(!n)return'shunya';let s='';const cr=Math.floor(n/1e7),lk=Math.floor(n/1e5)%100,th=Math.floor(n/1e3)%100,r=n%1000;
+if(cr)s+=three(cr)+' crore ';if(lk)s+=two(lk)+' lakh ';if(th)s+=two(th)+' hazaar ';if(r)s+=three(r);return s.trim()}
+function speakText(){const{t}=total();
+ if(lang==='hi')return wordsHI(t)+' रुपये मात्र। only';
+ if(lang==='hinglish'){const w=wordsHING(t);return w.charAt(0).toUpperCase()+w.slice(1)+' rupaye only'}
+ return wordsEN(t)+' Rupees Only'}
+function speakTotal(){const text=speakText();const btn=document.getElementById('voiceBtn');
+ if(nativeCall('speak',JSON.stringify({text:text,lang:lang}))){btn.classList.add('speaking');setTimeout(()=>btn.classList.remove('speaking'),2500);return}
+ if(!('speechSynthesis' in window)){toast(text);return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+ u.lang=lang==='en'?'en-IN':'hi-IN';u.rate=.92;
+ const vs=speechSynthesis.getVoices();const v=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));
+ if(v)u.voice=v;u.onstart=()=>btn.classList.add('speaking');u.onend=u.onerror=()=>btn.classList.remove('speaking');
+ speechSynthesis.speak(u)}
+window.__ccSpeakText=speakText;window.__ccWords={en:wordsEN,hi:wordsHI,hinglish:wordsHING};
 function build(){
 document.getElementById('notes').innerHTML=NOTES.map(([d,c,motif,hi])=>{const q=qty[key(d)]||0;return `<div class="noteCard" style="border-color:${c}">
 <div class="noteArt" style="background:linear-gradient(135deg,${c},${c}bb)" onclick="add(${d},1,0)">
@@ -196,7 +215,7 @@ if(coinsOn)COINS.forEach(([d,c])=>{const q=qty[key(d,1)]||0;if(q)L.push({label:'
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function renderReceipt(){const{t,p}=total();const rf=document.getElementById('receivedFrom').value,pu=document.getElementById('purpose').value;
 document.getElementById('receipt-print').innerHTML=`<div class="receipt">
-<div class="rcHead"><div class="rcLogo">₹</div><h3>Currency Counter</h3><div class="c">Salon King / Neha NX · Chandni Chowk, Ambikapur</div><span class="rcPill">CASH RECEIPT</span></div>
+<div class="rcHead"><img class="rcLogo" src="icon.png" alt="Currency Counter logo"><h3>Currency Counter</h3><div class="c">Salon King / Neha NX · Chandni Chowk, Ambikapur</div><span class="rcPill">CASH RECEIPT</span></div>
 <div class="rcBody">
 <div class="rcMeta"><div>Receipt No.<br><b>${esc(receiptNo)}</b></div><div style="text-align:right">Date<br><b>${new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}</b></div>
 ${rf?`<div class="full">Received from: <b>${esc(rf)}</b></div>`:''}${pu?`<div class="full">Purpose: <b>${esc(pu)}</b></div>`:''}</div>
@@ -310,7 +329,7 @@ function showTab(tab){if(tab==='receipt')ensureSaved();
 ['count','receipt','history'].forEach(x=>{document.getElementById('view-'+x).classList.toggle('hidden',x!==tab);document.getElementById('tab-'+x).classList.toggle('on',x===tab)});
 if(tab==='history')renderHistory();if(tab==='receipt')renderReceipt();window.scrollTo({top:0,behavior:'smooth'})}
 function setLang(l){lang=l;localStorage.setItem('cc-lang-v2',l);['en','hi','hinglish'].forEach(x=>document.getElementById('l-'+x).classList.toggle('on',x===l));
-document.querySelectorAll('[data-i]').forEach(el=>{const k=el.getAttribute('data-i');if(I[lang][k])el.textContent=I[lang][k]});build()}
+document.querySelectorAll('[data-i]').forEach(el=>{const k=el.getAttribute('data-i');if(I[lang][k])el.textContent=I[lang][k]});const vb=document.getElementById('voiceBtn');if(vb){vb.title=I[lang].listen;vb.setAttribute('aria-label',I[lang].listen)}build()}
 document.getElementById('receivedFrom').addEventListener('input',renderReceipt);
 document.getElementById('purpose').addEventListener('input',renderReceipt);
 let adIdx=0,adPause=false;const track=document.getElementById('adtrack');
@@ -318,7 +337,7 @@ track.addEventListener('pointerdown',()=>{adPause=true;setTimeout(()=>adPause=fa
 setInterval(()=>{if(adPause||matchMedia('(prefers-reduced-motion: reduce)').matches)return;adIdx=(adIdx+1)%3;track.scrollTo({left:adIdx*track.clientWidth,behavior:'smooth'});
 document.querySelectorAll('#addots i').forEach((d,i)=>d.classList.toggle('on',i===adIdx))},3500);
 // ---- Version + update prompt (har jagah: header chip, bottom bar, footer) ----
-const APP_VERSION='1.6',APP_CODE=7;
+const APP_VERSION='1.7',APP_CODE=8;
 document.getElementById('verChip').textContent='v'+APP_VERSION+' ('+APP_CODE+')';
 document.getElementById('verBar').textContent='v'+APP_VERSION+' ('+APP_CODE+')';
 document.getElementById('verFoot').textContent='Version '+APP_VERSION+' · Code '+APP_CODE;
