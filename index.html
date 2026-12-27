@@ -10,7 +10,13 @@
 *{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f0;color:#14261a;padding-bottom:82px}
 .wrap{max-width:880px;margin:0 auto;padding:10px}
 header{display:flex;gap:9px;align-items:center}.logo{width:42px;height:42px;border-radius:12px;background:#14532d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:none}
-h1{font-size:20px;color:#14532d;line-height:1.1}.sub{font-size:11px;color:#5b6b5f}
+h1{font-size:20px;color:#14532d;line-height:1.1}.sub{font-size:11px;color:#5b6b5f;margin-top:2px}
+.verChip{display:inline-block;background:#14532d;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;vertical-align:middle;letter-spacing:.2px}
+.updateBar{display:none;align-items:center;gap:9px;background:#fff8e6;border:1.5px solid #f59e0b;border-radius:13px;padding:9px 12px;margin-top:9px;font-size:13.5px;font-weight:700;color:#5c3d00}
+.updateBar.on{display:flex}.updateBar .ubText{flex:1;min-width:0}
+.updateBar button{border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;background:#d97706;color:#fff;font-size:13px;flex:none}
+.updateBar .ubClose{background:#f3dfae;color:#5c3d00;padding:8px 11px}
+.verFoot{font-weight:800;color:#14532d}.checkUpdBtn{border:1px solid #b9c9b4;background:#fff;color:#14532d;border-radius:999px;padding:5px 12px;font-weight:800;cursor:pointer;font-size:11.5px}
 .lang{margin-left:auto;display:flex;background:#fff;border:1px solid #d7e2d2;border-radius:999px;overflow:hidden;flex:none}
 .lang button{border:0;background:#fff;padding:7px 10px;font-weight:700;cursor:pointer;font-size:13px}.lang button.on{background:#14532d;color:#fff}
 .ads{margin:9px 0 4px;overflow:hidden}.adtrack{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.adtrack::-webkit-scrollbar{display:none}
@@ -48,7 +54,7 @@ input[type=text]{width:100%;padding:11px;border-radius:11px;border:1px solid #cf
 .bigBtn{width:100%;padding:13px;border:0;border-radius:13px;background:#14532d;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:11px}
 .bigBtn.orange{background:#d97706}
 .bottomBar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dfe9d8;padding:8px 14px calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:11px;z-index:9}
-.bottomBar .gt{font-size:10px;letter-spacing:.8px;color:#5b6b5f;font-weight:800}.bottomBar .amt{font-size:25px;font-weight:900;color:#14532d;line-height:1}.bottomBar .words{font-size:11px;color:#41544a}
+.bottomBar .gt{font-size:9.5px;letter-spacing:.5px;color:#5b6b5f;font-weight:800;white-space:nowrap}.bottomBar .amt{font-size:25px;font-weight:900;color:#14532d;line-height:1}.bottomBar .words{font-size:11px;color:#41544a}
 .bottomBar button{margin-left:auto;background:#d97706;color:#fff;border:0;border-radius:12px;padding:12px 17px;font-size:15px;font-weight:800;cursor:pointer;flex:none}
 .receipt{background:#fff;border:1px solid #d9e6d2;border-radius:18px;overflow:hidden;margin-top:10px;box-shadow:0 8px 28px #14532d1f}
 .rcHead{background:linear-gradient(135deg,#0b3d20,#14532d 55%,#1d7a44);color:#fff;padding:16px 16px 13px;text-align:center;position:relative}
@@ -84,12 +90,13 @@ footer{text-align:center;font-size:11.5px;color:#7a8a7d;padding:16px;line-height
 .hidden{display:none}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:#14532d;color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px #14532d55;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap}.toast.on{opacity:1;transform:translateX(-50%)}
 @media(min-width:680px){#notes,#coins{grid-template-columns:1fr 1fr}.wrap{padding:14px}}
-@media(max-width:520px){.sub{display:none}h1{font-size:18px;white-space:nowrap}.lang button{padding:6px 8px;font-size:12px}.motif{display:none}}
-@media(max-width:380px){.logo{width:36px;height:36px;font-size:19px}h1{font-size:16px}.lang button{padding:6px 6px;font-size:11px}header{gap:7px}.noteArt{width:102px}.denom{font-size:21px}.qty input{width:44px}.qchip{padding:7px 8px}h1{font-size:18px}.sub{display:none}}
-@media print{body{background:#fff;padding:0}.wrap>*{display:none!important}.bottomBar,.waModal{display:none!important}#view-receipt{display:block!important}#view-receipt .actGrid{display:none!important}#receipt-print{display:block!important}.receipt{box-shadow:none;margin:0}}
+@media(max-width:520px){.sub .tagText{display:none}h1{font-size:18px;white-space:nowrap}.lang button{padding:6px 8px;font-size:12px}.motif{display:none}}
+@media(max-width:380px){.logo{width:36px;height:36px;font-size:19px}h1{font-size:16px}.lang button{padding:6px 6px;font-size:11px}header{gap:7px}.noteArt{width:102px}.denom{font-size:21px}.qty input{width:44px}.qchip{padding:7px 8px}h1{font-size:18px}}
+@media print{body{background:#fff;padding:0}.wrap>*{display:none!important}.bottomBar,.waModal,.updateBar{display:none!important}#view-receipt{display:block!important}#view-receipt .actGrid{display:none!important}#receipt-print{display:block!important}.receipt{box-shadow:none;margin:0}}
 </style></head><body><div class="wrap">
-<header><div class="logo">₹</div><div><h1>Currency Counter</h1><div class="sub" data-i="tag">India notes & coins counting · receipt print / share</div></div>
+<header><div class="logo">₹</div><div><h1>Currency Counter</h1><div class="sub"><span class="verChip" id="verChip">v1.6 (7)</span> <span class="tagText" data-i="tag">India notes & coins counting · receipt print / share</span></div></div>
 <div class="lang"><button id="l-en" class="on" onclick="setLang('en')">EN</button><button id="l-hi" onclick="setLang('hi')">हिंदी</button><button id="l-hinglish" onclick="setLang('hinglish')">Hinglish</button></div></header>
+<div class="updateBar" id="updateBar" role="alert"><span class="ubText" id="updateText">New update available</span><button onclick="applyUpdate()" data-i="refreshNow">Refresh</button><button class="ubClose" onclick="dismissUpdate()" aria-label="Dismiss">✕</button></div>
 <div class="ads"><div class="adtrack" id="adtrack">
 <div class="ad adsense">Ad · AdSense</div>
 <a class="ad" style="background:#370D5D" href="https://salonking.in/"><span>Salon King — Parlour Chairs ₹8,000 se<small>Shampoo Station ₹10,000 se • Chandni Chowk, Ambikapur</small></span><span class="cta">Dekho ›</span></a>
@@ -122,11 +129,12 @@ footer{text-align:center;font-size:11.5px;color:#7a8a7d;padding:16px;line-height
 <section id="view-history" class="hidden"><div id="histList"></div></section>
 
 <footer>Currency Counter · Salon King / Neha NX, Ambikapur · <a href="https://neosell.in/">By NeoSell</a><br>
+<span class="verFoot" id="verFoot">Version 1.6 · Code 7</span> · <button class="checkUpdBtn" onclick="checkUpdate(true)" data-i="checkUpdate">Check for updates</button><br>
 <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:support@salonking.in">Contact</a><br>
 <a href="https://pdfviewer.neosell.in/">PDF Viewer</a> · <a href="https://khatabook.neosell.in/">Khata Book</a> · <a href="https://fileviewer.neosell.in/">Design File Viewer</a> · <a href="https://cricket.neosell.in/">Apna Cricket</a></footer>
 </div>
 <div class="toast" id="toast"></div>
-<div class="bottomBar"><div><div class="gt" id="gtLabel">GRAND TOTAL</div><div class="amt" id="grand">₹0</div><div class="words" id="words"></div></div>
+<div class="bottomBar"><div><div class="gt"><span id="gtLabel">GRAND TOTAL</span> · <span id="verBar">v1.6 (7)</span></div><div class="amt" id="grand">₹0</div><div class="words" id="words"></div></div>
 <button onclick="showTab('receipt')" data-i="receiptBtn">Receipt →</button></div>
 <script>
 function nativeCall(action,data){
@@ -135,9 +143,9 @@ function nativeCall(action,data){
  return false}
 const NOTES=[[500,'#b8ab98','Red Fort · लाल किला','पाँच सौ रुपये'],[200,'#f2a93b','Sanchi Stupa · साँची स्तूप','दो सौ रुपये'],[100,'#b7a6e8','Rani ki Vav · रानी की वाव','एक सौ रुपये'],[50,'#6ec6e8','Hampi Chariot · हम्पी रथ','पचास रुपये'],[20,'#8fd07a','Ellora Caves · एलोरा गुफाएँ','बीस रुपये'],[10,'#c99a68','Konark Sun Temple · कोणार्क','दस रुपये'],[5,'#7fc98a','Field · खेत','पाँच रुपये']];
 const COINS=[[20,'#e5c07b','बीस रुपये'],[10,'#e8d28a','दस रुपये'],[5,'#d9d9d9','पाँच रुपये'],[2,'#cfcfcf','दो रुपये'],[1,'#c4c4c4','एक रुपया']];
-const I={en:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Save count & make receipt',share:'Share',print:'Print / PDF',receiptBtn:'Save & Receipt →',empty:'Tap a note picture = +1 note',noHist:'No saved counts yet. Count, then tap Save & Receipt — history saves automatically.',saved:'✓ Saved in History',bundle:'+ Bundle (100)'},
-hi:{tag:'भारतीय नोट व सिक्के गिनती · रसीद प्रिंट / शेयर',count:'गिनती',receipt:'रसीद',history:'इतिहास',tray:'कैश ट्रे',notes:'नोट',coins:'सिक्के',clear:'सब साफ़',details:'विवरण',save:'गिनती सेव करें व रसीद बनाएँ',share:'शेयर',print:'प्रिंट / PDF',receiptBtn:'सेव व रसीद →',empty:'नोट की फोटो पर टैप = +1 नोट',noHist:'अभी कोई सेव गिनती नहीं है। गिनती करके सेव व रसीद दबाएँ — इतिहास अपने आप सेव होगा।',saved:'✓ इतिहास में सेव हो गया',bundle:'+ बंडल (100)'},
-hinglish:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Count save karo & receipt banao',share:'Share',print:'Print / PDF',receiptBtn:'Save & Receipt →',empty:'Note ki photo par tap = +1 note',noHist:'Abhi koi saved count nahi hai. Count karke Save & Receipt dabao — history apne aap save hogi.',saved:'✓ History me save ho gaya',bundle:'+ Bundle (100)'}};
+const I={en:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Save count & make receipt',share:'Share',print:'Print / PDF',receiptBtn:'Save & Receipt →',empty:'Tap a note picture = +1 note',noHist:'No saved counts yet. Count, then tap Save & Receipt — history saves automatically.',saved:'✓ Saved in History',bundle:'+ Bundle (100)',refreshNow:'Refresh',checkUpdate:'Check for updates',updAvail:'New update available',upToDate:'✓ You are on the latest version',updFail:'Update check failed — internet check karein'},
+hi:{tag:'भारतीय नोट व सिक्के गिनती · रसीद प्रिंट / शेयर',count:'गिनती',receipt:'रसीद',history:'इतिहास',tray:'कैश ट्रे',notes:'नोट',coins:'सिक्के',clear:'सब साफ़',details:'विवरण',save:'गिनती सेव करें व रसीद बनाएँ',share:'शेयर',print:'प्रिंट / PDF',receiptBtn:'सेव व रसीद →',empty:'नोट की फोटो पर टैप = +1 नोट',noHist:'अभी कोई सेव गिनती नहीं है। गिनती करके सेव व रसीद दबाएँ — इतिहास अपने आप सेव होगा।',saved:'✓ इतिहास में सेव हो गया',bundle:'+ बंडल (100)',refreshNow:'रिफ्रेश',checkUpdate:'अपडेट देखें',updAvail:'नया अपडेट उपलब्ध है',upToDate:'✓ आप नवीनतम वर्जन पर हैं',updFail:'अपडेट जांच नहीं हो पाई — इंटरनेट देखें'},
+hinglish:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Count save karo & receipt banao',share:'Share',print:'Print / PDF',receiptBtn:'Save & Receipt →',empty:'Note ki photo par tap = +1 note',noHist:'Abhi koi saved count nahi hai. Count karke Save & Receipt dabao — history apne aap save hogi.',saved:'✓ History me save ho gaya',bundle:'+ Bundle (100)',refreshNow:'Refresh',checkUpdate:'Check for updates',updAvail:'New update available hai',upToDate:'✓ Aap latest version par hain',updFail:'Update check nahi ho paya — internet check karo'}};
 let lang=localStorage.getItem('cc-lang-v2')||'en';if(!I[lang])lang='en';
 let coinsOn=true;const qty={};let receiptNo='DRAFT';
 const fmt=n=>'₹'+n.toLocaleString('en-IN');
@@ -309,5 +317,35 @@ let adIdx=0,adPause=false;const track=document.getElementById('adtrack');
 track.addEventListener('pointerdown',()=>{adPause=true;setTimeout(()=>adPause=false,8000)});
 setInterval(()=>{if(adPause||matchMedia('(prefers-reduced-motion: reduce)').matches)return;adIdx=(adIdx+1)%3;track.scrollTo({left:adIdx*track.clientWidth,behavior:'smooth'});
 document.querySelectorAll('#addots i').forEach((d,i)=>d.classList.toggle('on',i===adIdx))},3500);
+// ---- Version + update prompt (har jagah: header chip, bottom bar, footer) ----
+const APP_VERSION='1.6',APP_CODE=7;
+document.getElementById('verChip').textContent='v'+APP_VERSION+' ('+APP_CODE+')';
+document.getElementById('verBar').textContent='v'+APP_VERSION+' ('+APP_CODE+')';
+document.getElementById('verFoot').textContent='Version '+APP_VERSION+' · Code '+APP_CODE;
+let dismissedUpdCode=0;
+function showUpdateBar(newVersion,newCode){
+ if(newCode<=dismissedUpdCode)return;
+ document.getElementById('updateText').textContent='⬆ '+I[lang].updAvail+' — v'+newVersion+' ('+newCode+')';
+ document.getElementById('updateBar').classList.add('on');
+ document.getElementById('updateBar').dataset.code=newCode}
+function dismissUpdate(){dismissedUpdCode=parseInt(document.getElementById('updateBar').dataset.code)||0;
+ document.getElementById('updateBar').classList.remove('on')}
+function applyUpdate(){location.reload()}
+// Web par version.json (no-cache) se naya version check; app ke andar
+// (Android/iOS) native bridge Play Store / App Store update prompt kholta hai.
+async function checkUpdate(manual){
+ if(nativeCall('checkUpdate',''))return;
+ if(!/^https?:$/.test(location.protocol)){if(manual)toast(I[lang].upToDate+' · v'+APP_VERSION+' ('+APP_CODE+')');return}
+ try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  const v=await r.json();
+  if(v&&parseInt(v.code)>APP_CODE)showUpdateBar(v.version||'',parseInt(v.code));
+  else if(manual)toast(I[lang].upToDate+' · v'+APP_VERSION+' ('+APP_CODE+')');
+ }catch(e){if(manual)toast(I[lang].updFail)}}
+window.__ccCheckUpdate=checkUpdate; // test hook
+if(/^https?:$/.test(location.protocol)){
+ checkUpdate(false);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
+ window.addEventListener('focus',()=>checkUpdate(false));}
 setLang(lang);
 </script></body></html>
