@@ -1,0 +1,5 @@
+# Currency Counter by NeoSell
+Free online Indian currency counter: count notes (₹500-₹5) and coins (₹20-₹1), bundle of 100, total with amount in words, saved history, WhatsApp receipt. No account, data stays in browser.
+- App: https://currencycounter.neosell.in/
+- NeoSell (main site): https://neosell.in/
+- Sibling tools: PDF Viewer https://pdfviewer.neosell.in/ , Khata Book https://khatabook.neosell.in/ , Design File Viewer https://fileviewer.neosell.in/ , Apna Cricket https://cricket.neosell.in/

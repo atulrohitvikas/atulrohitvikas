@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currency Counter Online Free — Count Indian Notes & Coins | NeoSell</title>
+<meta name="description" content="Free online currency counter for Indian rupees. Count ₹500, ₹200, ₹100 notes and coins, bundle of 100, amount in words, save history, share receipt on WhatsApp. No account, works offline in browser. By NeoSell.">
+<link rel="canonical" href="https://currencycounter.neosell.in/">
+<meta property="og:title" content="Currency Counter Online Free | NeoSell">
+<meta property="og:description" content="Count Indian notes & coins free. Total, amount in words, history and WhatsApp receipt.">
+<meta property="og:url" content="https://currencycounter.neosell.in/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Counter","url":"https://currencycounter.neosell.in/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online Indian currency counter: notes and coins, bundle helper, amount in words, saved history, share receipt.","publisher":{"@type":"Organization","name":"NeoSell","url":"https://neosell.in/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff;padding-bottom:64px}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(90deg,#370D5D,#D10F50);position:sticky;top:0;z-index:5}
+header img{width:38px;height:38px;border-radius:9px}header h1{font-size:19px}header small{display:block;font-size:11px;opacity:.85}
+.lang{margin-left:auto;display:flex;gap:6px}.lang button{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:6px 10px;cursor:pointer}.lang button.on{background:#fff;color:#370D5D;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:14px}
+.total{background:linear-gradient(135deg,#14532d,#16a34a);border-radius:16px;padding:16px;text-align:center;position:sticky;top:64px;z-index:4;box-shadow:0 8px 24px #0008}
+.total .amt{font-size:38px;font-weight:800}.total .words{font-size:13px;opacity:.92;margin-top:2px}
+.row{display:flex;align-items:center;gap:10px;background:#151b33;border:1px solid #26305a;border-radius:14px;padding:10px 12px;margin-top:10px}
+.note{width:86px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:#111;flex:none}
+.note small{font-size:9px;font-weight:600}.coin{width:48px;height:48px;border-radius:50%;margin:0 19px}
+.row .sub{flex:1;font-size:13px;color:#aeb9e8}.row .sub b{color:#fff;font-size:15px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;border-radius:10px;border:0;background:#26305a;color:#fff;font-size:19px;cursor:pointer}
+.qty input{width:64px;height:38px;text-align:center;font-size:17px;font-weight:700;border-radius:10px;border:1px solid #3b4a8a;background:#0b1020;color:#fff}
+.bundle{font-size:11px;background:#f59e0b;color:#111;border:0;border-radius:8px;padding:6px 8px;font-weight:700;cursor:pointer}
+h2{font-size:15px;margin:18px 2px 2px;color:#c7d2fe}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actions button,.actions a{flex:1;min-width:130px;text-align:center;background:#D10F50;color:#fff;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
+.actions .ghost{background:#26305a}
+.hist{background:#151b33;border:1px solid #26305a;border-radius:14px;padding:12px;margin-top:10px;font-size:13px}
+.hist div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #26305a}.hist div:last-child{border:0}
+.adbar{position:fixed;left:0;right:0;bottom:0;height:52px;background:#111736;border-top:1px solid #26305a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.adbar a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:0 12px;text-align:center}
+footer{text-align:center;font-size:12px;color:#8b96c9;padding:18px 10px;line-height:1.7}footer a{color:#c7d2fe}
+.about{background:#151b33;border:1px solid #26305a;border-radius:14px;padding:14px;margin-top:16px;font-size:14px;line-height:1.65;color:#dbe4ff}
+@media(max-width:480px){.note{width:70px}.qty input{width:54px}.total .amt{font-size:32px}}
+</style>
+</head>
+<body>
+<header><img src="/icon.svg" alt="Currency Counter"><div><h1>Currency Counter</h1><small data-i="tag">Free • By NeoSell • neosell.in</small></div>
+<div class="lang"><button id="l-en" class="on" onclick="setLang('en')">English</button><button id="l-hi" onclick="setLang('hi')">हिंदी</button></div></header>
+<main>
+<div class="total"><div class="amt" id="grand">₹0</div><div class="words" id="words">Zero Rupees only</div></div>
+<h2 data-i="notes">Notes</h2><div id="notes"></div>
+<h2 data-i="coins">Coins</h2><div id="coins"></div>
+<div class="actions">
+<button onclick="saveCount()" data-i="save">💾 Save Count</button>
+<button class="ghost" onclick="shareWA()" data-i="wa">WhatsApp Receipt</button>
+<button class="ghost" onclick="window.print()" data-i="print">Print</button>
+<button class="ghost" onclick="resetAll()" data-i="reset">Reset</button>
+</div>
+<h2 data-i="history">History</h2><div class="hist" id="hist"></div>
+<div class="about"><b data-i="aboutT">About Currency Counter by NeoSell</b><br><span data-i="about">Count shop cash, delivery/COD collection, bank deposit and salary payment in seconds. Tap + or type quantity, use Bundle (100) for a full packet, see total with amount in words, save history with date and time, and share the receipt on WhatsApp. Free, no account, your data stays in your browser.</span><br>
+<a href="https://neosell.in/" style="color:#f9a8d4">NeoSell</a> · <a href="https://pdfviewer.neosell.in/" style="color:#f9a8d4">PDF Viewer</a> · <a href="https://khatabook.neosell.in/" style="color:#f9a8d4">Khata Book</a> · <a href="https://fileviewer.neosell.in/" style="color:#f9a8d4">Design File Viewer</a> · <a href="https://cricket.neosell.in/" style="color:#f9a8d4">Apna Cricket</a></div>
+<footer>© <span id="yr"></span> Currency Counter · currencycounter.neosell.in · <a href="https://neosell.in/">By NeoSell</a><br>
+<a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:support@salonking.in">Contact</a> · Ads: small house ads for Salon King / Neha NX may be shown; no data collected.</footer>
+</main>
+<div class="adbar" id="adbar"></div>
+<script>
+const NOTES=[[500,'#c9b8a3','Five Hundred'],[200,'#f6c453','Two Hundred'],[100,'#b7a6e8','One Hundred'],[50,'#7dd3fc','Fifty'],[20,'#a7f3a0','Twenty'],[10,'#d6a05a','Ten'],[5,'#a8d8b9','Five']];
+const COINS=[[20,'#e5c07b'],[10,'#d9d9d9'],[5,'#e8b04b'],[2,'#cfcfcf'],[1,'#c0c0c0']];
+const I={en:{tag:'Free • By NeoSell • neosell.in',notes:'Notes',coins:'Coins',save:'💾 Save Count',wa:'WhatsApp Receipt',print:'Print',reset:'Reset',history:'History',aboutT:'About Currency Counter by NeoSell',about:'Count shop cash, delivery/COD collection, bank deposit and salary payment in seconds. Tap + or type quantity, use Bundle (100) for a full packet, see total with amount in words, save history with date and time, and share the receipt on WhatsApp. Free, no account, your data stays in your browser.',empty:'No saved counts yet.',bundle:'Bundle 100',only:'Rupees only'},
+hi:{tag:'मुफ़्त • NeoSell द्वारा • neosell.in',notes:'नोट',coins:'सिक्के',save:'💾 गिनती सेव करें',wa:'WhatsApp रसीद',print:'प्रिंट',reset:'रीसेट',history:'इतिहास',aboutT:'Currency Counter — NeoSell द्वारा',about:'दुकान का कैश, डिलीवरी/COD कलेक्शन, बैंक जमा और सैलरी पेमेंट सेकंडों में गिनें। + दबाएँ या संख्या लिखें, पूरे पैकेट के लिए Bundle (100) इस्तेमाल करें, शब्दों में रकम देखें, तारीख-समय के साथ इतिहास सेव करें और WhatsApp पर रसीद भेजें। मुफ़्त, कोई अकाउंट नहीं, डेटा आपके ब्राउज़र में ही रहता है।',empty:'अभी कोई सेव गिनती नहीं है।',bundle:'बंडल 100',only:'रुपये मात्र'}};
+let lang='en';const qty={};
+function build(){const mk=(d,c,label,coin)=>`<div class="row"><div class="note ${coin?'coin':''}" style="background:${c}">₹${d}${label?`<small>${label}</small>`:''}</div><div class="sub"><b id="sub-${d}">₹0</b><br>₹${d} × <span id="n-${d}">0</span></div>${coin?'':`<button class="bundle" onclick="add(${d},100)">${I[lang].bundle}</button>`}<div class="qty"><button onclick="add(${d},-1)">−</button><input id="q-${d}" type="number" min="0" value="${qty[d]||0}" oninput="setQ(${d},this.value)"><button onclick="add(${d},1)">+</button></div></div>`;
+document.getElementById('notes').innerHTML=NOTES.map(n=>mk(n[0],n[1],n[2],0)).join('');
+document.getElementById('coins').innerHTML=COINS.map(n=>mk(n[0],n[1],'',1)).join('');calc();}
+function setQ(d,v){qty[d]=Math.max(0,parseInt(v)||0);calc()}
+function add(d,delta){qty[d]=Math.max(0,(qty[d]||0)+delta);document.getElementById('q-'+d).value=qty[d];calc()}
+function total(){return Object.entries(qty).reduce((s,[d,q])=>s+d*q,0)}
+function wordsEN(n){const o=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+const two=x=>x<20?o[x]:t[Math.floor(x/10)]+(x%10?' '+o[x%10]:'');const three=x=>(Math.floor(x/100)?o[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');
+if(!n)return'Zero';let s='';const cr=Math.floor(n/1e7),lk=Math.floor(n/1e5)%100,th=Math.floor(n/1e3)%100,r=n%1000;
+if(cr)s+=three(cr)+' Crore ';if(lk)s+=two(lk)+' Lakh ';if(th)s+=two(th)+' Thousand ';if(r)s+=three(r);return s.trim()}
+function calc(){[...NOTES,...COINS].forEach(([d])=>{const q=qty[d]||0;const s=document.getElementById('sub-'+d),n=document.getElementById('n-'+d);if(s)s.textContent='₹'+(d*q).toLocaleString('en-IN');if(n)n.textContent=q});
+const t=total();document.getElementById('grand').textContent='₹'+t.toLocaleString('en-IN');
+document.getElementById('words').textContent=wordsEN(t)+' '+I[lang].only;}
+function receipt(){const lines=[...NOTES,...COINS].filter(([d])=>qty[d]).map(([d])=>`₹${d} × ${qty[d]} = ₹${(d*qty[d]).toLocaleString('en-IN')}`);
+return `Currency Counter Receipt\n${new Date().toLocaleString('en-IN')}\n${lines.join('\n')}\nTotal: ₹${total().toLocaleString('en-IN')} (${wordsEN(total())} Rupees only)\ncurrencycounter.neosell.in`}
+function saveCount(){if(!total())return;const h=JSON.parse(localStorage.getItem('cc_hist')||'[]');h.unshift({t:Date.now(),total:total(),qty:{...qty}});localStorage.setItem('cc_hist',JSON.stringify(h.slice(0,200)));renderHist()}
+function renderHist(){const h=JSON.parse(localStorage.getItem('cc_hist')||'[]');document.getElementById('hist').innerHTML=h.length?h.map(x=>`<div><span>${new Date(x.t).toLocaleString('en-IN')}</span><b>₹${x.total.toLocaleString('en-IN')}</b></div>`).join(''):`<div><span>${I[lang].empty}</span></div>`}
+function shareWA(){window.open('https://wa.me/?text='+encodeURIComponent(receipt()),'_blank')}
+function resetAll(){Object.keys(qty).forEach(k=>qty[k]=0);build()}
+function setLang(l){lang=l;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=I[l][e.dataset.i]);document.getElementById('l-en').classList.toggle('on',l=='en');document.getElementById('l-hi').classList.toggle('on',l=='hi');build();renderHist()}
+const ADS=[['Salon King — Salon Chairs from ₹8,000 · Ambikapur','https://salonking.in/'],['Neha NX — A Complete Family Shop · nehanx.com','https://nehanx.com/'],['NeoSell — Powerful Free Tools','https://neosell.in/']];let ai=0;
+function ad(){const a=ADS[ai++%ADS.length];document.getElementById('adbar').innerHTML=`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`}
+ad();setInterval(ad,4000);document.getElementById('adbar').addEventListener('touchstart',()=>clearInterval(window._adt),{passive:true});
+document.getElementById('yr').textContent=new Date().getFullYear();build();renderHist();
+</script>
+</body>
+</html>
