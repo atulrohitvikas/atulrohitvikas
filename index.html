@@ -1,95 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Currency Counter Online Free — Count Indian Notes & Coins | NeoSell</title>
-<meta name="description" content="Free online currency counter for Indian rupees. Count ₹500, ₹200, ₹100 notes and coins, bundle of 100, amount in words, save history, share receipt on WhatsApp. No account, works offline in browser. By NeoSell.">
+<meta name="description" content="Free online currency counter for Indian rupees. Count ₹500, ₹200, ₹100 notes and coins, bundle of 100, cash tray, receipt, history, amount in words. No account needed. By NeoSell.">
 <link rel="canonical" href="https://currencycounter.neosell.in/">
-<meta property="og:title" content="Currency Counter Online Free | NeoSell">
-<meta property="og:description" content="Count Indian notes & coins free. Total, amount in words, history and WhatsApp receipt.">
-<meta property="og:url" content="https://currencycounter.neosell.in/">
-<meta property="og:type" content="website">
+<meta property="og:title" content="Currency Counter Online Free | NeoSell"><meta property="og:description" content="Count Indian notes & coins free. Cash tray, receipt, history, amount in words."><meta property="og:url" content="https://currencycounter.neosell.in/"><meta property="og:type" content="website">
 <link rel="icon" href="/icon.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Counter","url":"https://currencycounter.neosell.in/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online Indian currency counter: notes and coins, bundle helper, amount in words, saved history, share receipt.","publisher":{"@type":"Organization","name":"NeoSell","url":"https://neosell.in/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Counter","url":"https://currencycounter.neosell.in/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NeoSell","url":"https://neosell.in/"}}</script>
 <style>
-*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff;padding-bottom:64px}
-header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(90deg,#370D5D,#D10F50);position:sticky;top:0;z-index:5}
-header img{width:38px;height:38px;border-radius:9px}header h1{font-size:19px}header small{display:block;font-size:11px;opacity:.85}
-.lang{margin-left:auto;display:flex;gap:6px}.lang button{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:6px 10px;cursor:pointer}.lang button.on{background:#fff;color:#370D5D;font-weight:700}
-main{max-width:760px;margin:0 auto;padding:14px}
-.total{background:linear-gradient(135deg,#14532d,#16a34a);border-radius:16px;padding:16px;text-align:center;position:sticky;top:64px;z-index:4;box-shadow:0 8px 24px #0008}
-.total .amt{font-size:38px;font-weight:800}.total .words{font-size:13px;opacity:.92;margin-top:2px}
-.row{display:flex;align-items:center;gap:10px;background:#151b33;border:1px solid #26305a;border-radius:14px;padding:10px 12px;margin-top:10px}
-.note{width:86px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:#111;flex:none}
-.note small{font-size:9px;font-weight:600}.coin{width:48px;height:48px;border-radius:50%;margin:0 19px}
-.row .sub{flex:1;font-size:13px;color:#aeb9e8}.row .sub b{color:#fff;font-size:15px}
-.qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;border-radius:10px;border:0;background:#26305a;color:#fff;font-size:19px;cursor:pointer}
-.qty input{width:64px;height:38px;text-align:center;font-size:17px;font-weight:700;border-radius:10px;border:1px solid #3b4a8a;background:#0b1020;color:#fff}
-.bundle{font-size:11px;background:#f59e0b;color:#111;border:0;border-radius:8px;padding:6px 8px;font-weight:700;cursor:pointer}
-h2{font-size:15px;margin:18px 2px 2px;color:#c7d2fe}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.actions button,.actions a{flex:1;min-width:130px;text-align:center;background:#D10F50;color:#fff;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
-.actions .ghost{background:#26305a}
-.hist{background:#151b33;border:1px solid #26305a;border-radius:14px;padding:12px;margin-top:10px;font-size:13px}
-.hist div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #26305a}.hist div:last-child{border:0}
-.adbar{position:fixed;left:0;right:0;bottom:0;height:52px;background:#111736;border-top:1px solid #26305a;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.adbar a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:0 12px;text-align:center}
-footer{text-align:center;font-size:12px;color:#8b96c9;padding:18px 10px;line-height:1.7}footer a{color:#c7d2fe}
-.about{background:#151b33;border:1px solid #26305a;border-radius:14px;padding:14px;margin-top:16px;font-size:14px;line-height:1.65;color:#dbe4ff}
-@media(max-width:480px){.note{width:70px}.qty input{width:54px}.total .amt{font-size:32px}}
-</style>
-</head>
-<body>
-<header><img src="/icon.svg" alt="Currency Counter"><div><h1>Currency Counter</h1><small data-i="tag">Free • By NeoSell • neosell.in</small></div>
-<div class="lang"><button id="l-en" class="on" onclick="setLang('en')">English</button><button id="l-hi" onclick="setLang('hi')">हिंदी</button></div></header>
-<main>
-<div class="total"><div class="amt" id="grand">₹0</div><div class="words" id="words">Zero Rupees only</div></div>
-<h2 data-i="notes">Notes</h2><div id="notes"></div>
-<h2 data-i="coins">Coins</h2><div id="coins"></div>
-<div class="actions">
-<button onclick="saveCount()" data-i="save">💾 Save Count</button>
-<button class="ghost" onclick="shareWA()" data-i="wa">WhatsApp Receipt</button>
-<button class="ghost" onclick="window.print()" data-i="print">Print</button>
-<button class="ghost" onclick="resetAll()" data-i="reset">Reset</button>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f0;color:#14261a;padding-bottom:96px}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+header{display:flex;gap:12px;align-items:center}.logo{width:52px;height:52px;border-radius:14px;background:#14532d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex:none}
+h1{font-size:24px;color:#14532d}.sub{font-size:12px;color:#5b6b5f}
+.lang{margin-left:auto;display:flex;background:#fff;border:1px solid #d7e2d2;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:8px 12px;font-weight:700;cursor:pointer}.lang button.on{background:#14532d;color:#fff}
+.ads{margin:12px 0;overflow:hidden}.adtrack{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.adtrack::-webkit-scrollbar{display:none}
+.ad{min-width:100%;height:56px;scroll-snap-align:start;border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;text-decoration:none;color:#fff;font-weight:700;font-size:14px}
+.ad small{display:block;font-weight:500;font-size:11px;opacity:.9}.ad .cta{background:#fff;color:#111;border-radius:999px;padding:5px 12px;font-size:12px}
+.ad.adsense{background:#fff;color:#7a8a7d;border:1.5px dashed #b9c9b4;justify-content:center}
+.dots{text-align:center}.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c3d2bd;margin:5px 3px}.dots i.on{background:#14532d;width:18px;border-radius:99px}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1;padding:13px;border-radius:14px;border:1px solid #d7e2d2;background:#fff;font-size:16px;font-weight:800;cursor:pointer}.tabs button.on{background:#14532d;color:#fff}
+.card{background:#fff;border:1px solid #e0e9da;border-radius:18px;padding:14px;margin-top:12px}
+.trayhead{display:flex;justify-content:space-between;font-weight:800}.trayhead span{color:#5b6b5f;font-size:13px}
+.seg{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#e7eee2;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.rowhead{display:flex;align-items:center;gap:8px;margin:16px 0 4px}.rowhead h2{font-size:19px;margin-right:auto}
+.pill{border:1px solid #d7e2d2;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.noteCard{background:#fff;border:1.5px solid;border-radius:18px;padding:10px;margin-top:12px}
+.noteArt{position:relative;border-radius:12px;padding:14px 16px;min-height:118px;overflow:hidden;cursor:pointer;border:1px solid #0002}
+.noteArt:before{content:"₹";position:absolute;right:8px;top:-24px;font-size:120px;opacity:.13;font-weight:900}
+.rbi{text-align:center;font-size:13px;font-weight:700;letter-spacing:.4px}.rbi small{display:block;font-size:9px;letter-spacing:2px}
+.portrait{width:64px;height:80px;border:2px dashed #0005;border-radius:50%;margin:6px auto 0;display:flex;align-items:center;justify-content:center;font-size:30px;background:#ffffff55}
+.denom{position:absolute;left:14px;top:38px;font-size:30px;font-weight:900}.denomR{position:absolute;right:16px;top:38px;font-size:30px;font-weight:900}
+.motif{position:absolute;right:16px;bottom:10px;font-size:12px;font-weight:700;text-align:right}.hindiAmt{position:absolute;left:14px;bottom:10px;font-size:12px;font-weight:700}
+.tapBadge{position:absolute;left:10px;bottom:32px;background:#000a;color:#fff;font-size:11px;border-radius:99px;padding:3px 9px}
+.countBadge{position:absolute;right:10px;top:8px;background:#14532d;color:#fff;border-radius:999px;padding:4px 12px;font-weight:800}
+.bundleBand{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);background:#d97706;color:#fff;writing-mode:vertical-rl;padding:8px 4px;font-weight:800;font-size:12px}
+.ctrl{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.ctrl .amt{font-weight:800;margin-right:auto}
+.qty{display:flex;gap:6px;align-items:center}.qty button{width:38px;height:38px;border-radius:11px;border:0;background:#e7eee2;font-size:19px;font-weight:800;cursor:pointer}
+.qty input{width:62px;height:38px;text-align:center;font-size:17px;font-weight:800;border-radius:11px;border:1px solid #cfdcc8}
+.qchip{border:0;border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer;background:#eef4ea}
+.qchip.bundle{color:#fff}
+.coinArt{width:104px;height:104px;border-radius:50%;margin:4px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:24px;cursor:pointer;border:3px dashed #0003;position:relative}
+input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid #cfdcc8;margin-top:8px;font-size:15px}
+.bigBtn{width:100%;padding:15px;border:0;border-radius:14px;background:#14532d;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.bigBtn.orange{background:#d97706}
+.bottomBar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dfe9d8;padding:10px 16px;display:flex;align-items:center;gap:12px;z-index:9}
+.bottomBar .gt{font-size:11px;letter-spacing:1px;color:#5b6b5f;font-weight:800}.bottomBar .amt{font-size:30px;font-weight:900;color:#14532d;line-height:1}.bottomBar .words{font-size:12px;color:#41544a}
+.bottomBar button{margin-left:auto;background:#d97706;color:#fff;border:0;border-radius:14px;padding:15px 20px;font-size:16px;font-weight:800;cursor:pointer}
+.receipt{background:#fff;border:1px solid #e0e9da;border-radius:18px;padding:18px;margin-top:12px}
+.receipt h3{text-align:center;font-size:21px}.receipt .c{text-align:center;color:#5b6b5f;font-size:13px}
+.receipt table{width:100%;border-collapse:collapse;margin-top:12px}.receipt td,.receipt th{padding:8px 4px;border-bottom:1px dashed #d7e2d2;text-align:left}.receipt td:last-child,.receipt th:last-child{text-align:right}
+.actGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.actGrid button{padding:13px;border-radius:13px;border:0;font-weight:800;cursor:pointer;background:#eef4ea}.actGrid .wa{background:#22c55e;color:#fff}
+.histEntry{background:#fff;border:1px solid #e0e9da;border-radius:16px;padding:13px;margin-top:10px}
+footer{text-align:center;font-size:12px;color:#7a8a7d;padding:20px;line-height:1.8}footer a{color:#14532d}
+.hidden{display:none}
+@media print{body>*{display:none}#receipt-print{display:block!important;position:static}}
+</style></head><body><div class="wrap">
+<header><div class="logo">₹</div><div><h1>Currency Counter</h1><div class="sub" data-i="tag">India notes & coins counting · receipt print / share</div></div>
+<div class="lang"><button id="l-en" class="on" onclick="setLang('en')">EN</button><button id="l-hi" onclick="setLang('hi')">हिंदी</button><button id="l-hinglish" onclick="setLang('hinglish')">Hinglish</button></div></header>
+<div class="ads"><div class="adtrack" id="adtrack">
+<div class="ad adsense">Ad · AdSense</div>
+<a class="ad" style="background:#370D5D" href="https://salonking.in/"><span>Salon King — Parlour Chairs ₹8,000 se<small>Shampoo Station ₹10,000 se • Chandni Chowk, Ambikapur</small></span><span class="cta">Dekho ›</span></a>
+<a class="ad" style="background:#D10F50" href="https://nehanx.com/"><span>Neha NX — Cosmetics & Family Shop<small>2200+ brands • Chandni Chowk, Ambikapur</small></span><span class="cta">Shop Karo ›</span></a>
+</div><div class="dots" id="addots"><i class="on"></i><i></i><i></i></div></div>
+<div class="tabs"><button id="tab-count" class="on" onclick="showTab('count')" data-i="count">Count</button><button id="tab-receipt" onclick="showTab('receipt')" data-i="receipt">Receipt</button><button id="tab-history" onclick="showTab('history')" data-i="history">History</button></div>
+
+<section id="view-count">
+<div class="card"><div class="trayhead"><span style="color:#14261a;font-size:16px" data-i="tray">Cash tray</span><span id="trayInfo"></span></div>
+<div class="seg" id="seg"></div><div class="chips" id="trayChips"></div></div>
+<div class="rowhead"><h2 data-i="notes">Notes</h2><button class="pill" id="coinToggle" onclick="toggleCoins()">Coins: ON</button><button class="pill" onclick="clearAll()" data-i="clear">Clear all</button></div>
+<div id="notes"></div>
+<div id="coinsWrap"><div class="rowhead"><h2 data-i="coins">Coins</h2></div><div id="coins"></div></div>
+<div class="card"><b data-i="details">Details</b>
+<input type="text" id="receivedFrom" placeholder="Received from">
+<input type="text" id="purpose" placeholder="Purpose">
+<button class="bigBtn" onclick="saveCount()" data-i="save">Save count & make receipt</button></div>
+</section>
+
+<section id="view-receipt" class="hidden"><div id="receipt-print"></div>
+<div class="actGrid"><button class="wa" onclick="shareWA()">WhatsApp</button><button onclick="shareReceipt()" data-i="share">Share</button>
+<button onclick="window.print()" data-i="print">Print / PDF</button><button onclick="downloadCSV()">Download CSV</button></div></section>
+
+<section id="view-history" class="hidden"><div id="histList"></div></section>
+
+<footer>Currency Counter · Salon King / Neha NX, Ambikapur · <a href="https://neosell.in/">By NeoSell</a><br>
+<a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:support@salonking.in">Contact</a><br>
+<a href="https://pdfviewer.neosell.in/">PDF Viewer</a> · <a href="https://khatabook.neosell.in/">Khata Book</a> · <a href="https://fileviewer.neosell.in/">Design File Viewer</a> · <a href="https://cricket.neosell.in/">Apna Cricket</a></footer>
 </div>
-<h2 data-i="history">History</h2><div class="hist" id="hist"></div>
-<div class="about"><b data-i="aboutT">About Currency Counter by NeoSell</b><br><span data-i="about">Count shop cash, delivery/COD collection, bank deposit and salary payment in seconds. Tap + or type quantity, use Bundle (100) for a full packet, see total with amount in words, save history with date and time, and share the receipt on WhatsApp. Free, no account, your data stays in your browser.</span><br>
-<a href="https://neosell.in/" style="color:#f9a8d4">NeoSell</a> · <a href="https://pdfviewer.neosell.in/" style="color:#f9a8d4">PDF Viewer</a> · <a href="https://khatabook.neosell.in/" style="color:#f9a8d4">Khata Book</a> · <a href="https://fileviewer.neosell.in/" style="color:#f9a8d4">Design File Viewer</a> · <a href="https://cricket.neosell.in/" style="color:#f9a8d4">Apna Cricket</a></div>
-<footer>© <span id="yr"></span> Currency Counter · currencycounter.neosell.in · <a href="https://neosell.in/">By NeoSell</a><br>
-<a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:support@salonking.in">Contact</a> · Ads: small house ads for Salon King / Neha NX may be shown; no data collected.</footer>
-</main>
-<div class="adbar" id="adbar"></div>
+<div class="bottomBar"><div><div class="gt" id="gtLabel">GRAND TOTAL</div><div class="amt" id="grand">₹0</div><div class="words" id="words"></div></div>
+<button onclick="showTab('receipt')" data-i="receiptBtn">Receipt →</button></div>
 <script>
-const NOTES=[[500,'#c9b8a3','Five Hundred'],[200,'#f6c453','Two Hundred'],[100,'#b7a6e8','One Hundred'],[50,'#7dd3fc','Fifty'],[20,'#a7f3a0','Twenty'],[10,'#d6a05a','Ten'],[5,'#a8d8b9','Five']];
-const COINS=[[20,'#e5c07b'],[10,'#d9d9d9'],[5,'#e8b04b'],[2,'#cfcfcf'],[1,'#c0c0c0']];
-const I={en:{tag:'Free • By NeoSell • neosell.in',notes:'Notes',coins:'Coins',save:'💾 Save Count',wa:'WhatsApp Receipt',print:'Print',reset:'Reset',history:'History',aboutT:'About Currency Counter by NeoSell',about:'Count shop cash, delivery/COD collection, bank deposit and salary payment in seconds. Tap + or type quantity, use Bundle (100) for a full packet, see total with amount in words, save history with date and time, and share the receipt on WhatsApp. Free, no account, your data stays in your browser.',empty:'No saved counts yet.',bundle:'Bundle 100',only:'Rupees only'},
-hi:{tag:'मुफ़्त • NeoSell द्वारा • neosell.in',notes:'नोट',coins:'सिक्के',save:'💾 गिनती सेव करें',wa:'WhatsApp रसीद',print:'प्रिंट',reset:'रीसेट',history:'इतिहास',aboutT:'Currency Counter — NeoSell द्वारा',about:'दुकान का कैश, डिलीवरी/COD कलेक्शन, बैंक जमा और सैलरी पेमेंट सेकंडों में गिनें। + दबाएँ या संख्या लिखें, पूरे पैकेट के लिए Bundle (100) इस्तेमाल करें, शब्दों में रकम देखें, तारीख-समय के साथ इतिहास सेव करें और WhatsApp पर रसीद भेजें। मुफ़्त, कोई अकाउंट नहीं, डेटा आपके ब्राउज़र में ही रहता है।',empty:'अभी कोई सेव गिनती नहीं है।',bundle:'बंडल 100',only:'रुपये मात्र'}};
-let lang='en';const qty={};
-function build(){const mk=(d,c,label,coin)=>`<div class="row"><div class="note ${coin?'coin':''}" style="background:${c}">₹${d}${label?`<small>${label}</small>`:''}</div><div class="sub"><b id="sub-${d}">₹0</b><br>₹${d} × <span id="n-${d}">0</span></div>${coin?'':`<button class="bundle" onclick="add(${d},100)">${I[lang].bundle}</button>`}<div class="qty"><button onclick="add(${d},-1)">−</button><input id="q-${d}" type="number" min="0" value="${qty[d]||0}" oninput="setQ(${d},this.value)"><button onclick="add(${d},1)">+</button></div></div>`;
-document.getElementById('notes').innerHTML=NOTES.map(n=>mk(n[0],n[1],n[2],0)).join('');
-document.getElementById('coins').innerHTML=COINS.map(n=>mk(n[0],n[1],'',1)).join('');calc();}
-function setQ(d,v){qty[d]=Math.max(0,parseInt(v)||0);calc()}
-function add(d,delta){qty[d]=Math.max(0,(qty[d]||0)+delta);document.getElementById('q-'+d).value=qty[d];calc()}
-function total(){return Object.entries(qty).reduce((s,[d,q])=>s+d*q,0)}
+const NOTES=[[500,'#b8ab98','Red Fort · लाल किला','पाँच सौ रुपये'],[200,'#f2a93b','Sanchi Stupa · साँची स्तूप','दो सौ रुपये'],[100,'#b7a6e8','Rani ki Vav · रानी की वाव','एक सौ रुपये'],[50,'#6ec6e8','Hampi Chariot · हम्पी रथ','पचास रुपये'],[20,'#8fd07a','Ellora Caves · एलोरा गुफाएँ','बीस रुपये'],[10,'#c99a68','Konark Sun Temple · कोणार्क','दस रुपये'],[5,'#7fc98a','Field · खेत','पाँच रुपये']];
+const COINS=[[20,'#e5c07b','बीस रुपये'],[10,'#e8d28a','दस रुपये'],[5,'#d9d9d9','पाँच रुपये'],[2,'#cfcfcf','दो रुपये'],[1,'#c4c4c4','एक रुपया']];
+const I={en:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Save count & make receipt',share:'Share',print:'Print / PDF',receiptBtn:'Receipt →',empty:'Tap a note picture = +1 note',noHist:'No saved counts yet.',bundle:'+ Bundle (100)'},
+hi:{tag:'भारतीय नोट व सिक्के गिनती · रसीद प्रिंट / शेयर',count:'गिनती',receipt:'रसीद',history:'इतिहास',tray:'कैश ट्रे',notes:'नोट',coins:'सिक्के',clear:'सब साफ़',details:'विवरण',save:'गिनती सेव करें व रसीद बनाएँ',share:'शेयर',print:'प्रिंट / PDF',receiptBtn:'रसीद →',empty:'नोट की फोटो पर टैप = +1 नोट',noHist:'अभी कोई सेव गिनती नहीं है।',bundle:'+ बंडल (100)'},
+hinglish:{tag:'India notes & coins counting · receipt print / share',count:'Count',receipt:'Receipt',history:'History',tray:'Cash tray',notes:'Notes',coins:'Coins',clear:'Clear all',details:'Details',save:'Count save karo & receipt banao',share:'Share',print:'Print / PDF',receiptBtn:'Receipt →',empty:'Note ki photo par tap = +1 note',noHist:'Abhi koi saved count nahi hai.',bundle:'+ Bundle (100)'}};
+let lang=localStorage.getItem('cc-lang-v2')||'en';if(!I[lang])lang='en';
+let coinsOn=true;const qty={};let receiptNo='DRAFT';
+const fmt=n=>'₹'+n.toLocaleString('en-IN');
+function key(d,coin){return (coin?'c':'n')+d}
+function total(){let t=0,p=0;NOTES.forEach(([d])=>{const q=qty[key(d)]||0;t+=d*q;p+=q});if(coinsOn)COINS.forEach(([d])=>{const q=qty[key(d,1)]||0;t+=d*q;p+=q});return{t,p}}
 function wordsEN(n){const o=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
 const two=x=>x<20?o[x]:t[Math.floor(x/10)]+(x%10?' '+o[x%10]:'');const three=x=>(Math.floor(x/100)?o[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');
 if(!n)return'Zero';let s='';const cr=Math.floor(n/1e7),lk=Math.floor(n/1e5)%100,th=Math.floor(n/1e3)%100,r=n%1000;
 if(cr)s+=three(cr)+' Crore ';if(lk)s+=two(lk)+' Lakh ';if(th)s+=two(th)+' Thousand ';if(r)s+=three(r);return s.trim()}
-function calc(){[...NOTES,...COINS].forEach(([d])=>{const q=qty[d]||0;const s=document.getElementById('sub-'+d),n=document.getElementById('n-'+d);if(s)s.textContent='₹'+(d*q).toLocaleString('en-IN');if(n)n.textContent=q});
-const t=total();document.getElementById('grand').textContent='₹'+t.toLocaleString('en-IN');
-document.getElementById('words').textContent=wordsEN(t)+' '+I[lang].only;}
-function receipt(){const lines=[...NOTES,...COINS].filter(([d])=>qty[d]).map(([d])=>`₹${d} × ${qty[d]} = ₹${(d*qty[d]).toLocaleString('en-IN')}`);
-return `Currency Counter Receipt\n${new Date().toLocaleString('en-IN')}\n${lines.join('\n')}\nTotal: ₹${total().toLocaleString('en-IN')} (${wordsEN(total())} Rupees only)\ncurrencycounter.neosell.in`}
-function saveCount(){if(!total())return;const h=JSON.parse(localStorage.getItem('cc_hist')||'[]');h.unshift({t:Date.now(),total:total(),qty:{...qty}});localStorage.setItem('cc_hist',JSON.stringify(h.slice(0,200)));renderHist()}
-function renderHist(){const h=JSON.parse(localStorage.getItem('cc_hist')||'[]');document.getElementById('hist').innerHTML=h.length?h.map(x=>`<div><span>${new Date(x.t).toLocaleString('en-IN')}</span><b>₹${x.total.toLocaleString('en-IN')}</b></div>`).join(''):`<div><span>${I[lang].empty}</span></div>`}
-function shareWA(){window.open('https://wa.me/?text='+encodeURIComponent(receipt()),'_blank')}
-function resetAll(){Object.keys(qty).forEach(k=>qty[k]=0);build()}
-function setLang(l){lang=l;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=I[l][e.dataset.i]);document.getElementById('l-en').classList.toggle('on',l=='en');document.getElementById('l-hi').classList.toggle('on',l=='hi');build();renderHist()}
-const ADS=[['Salon King — Salon Chairs from ₹8,000 · Ambikapur','https://salonking.in/'],['Neha NX — A Complete Family Shop · nehanx.com','https://nehanx.com/'],['NeoSell — Powerful Free Tools','https://neosell.in/']];let ai=0;
-function ad(){const a=ADS[ai++%ADS.length];document.getElementById('adbar').innerHTML=`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`}
-ad();setInterval(ad,4000);document.getElementById('adbar').addEventListener('touchstart',()=>clearInterval(window._adt),{passive:true});
-document.getElementById('yr').textContent=new Date().getFullYear();build();renderHist();
-</script>
-</body>
-</html>
+function wordsHI(n){const o=['','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस','इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस','इकतीस','बत्तीस','तैंतीस','चौंतीस','पैंतीस','छत्तीस','सैंतीस','अड़तीस','उनतालीस','चालीस','इकतालीस','बयालीस','तैंतालीस','चवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास','इक्यावन','बावन','तिरेपन','चौवन','पचपन','छप्पन','सत्तावन','अट्ठावन','उनसठ','साठ','इकसठ','बासठ','तिरेसठ','चौंसठ','पैंसठ','छियासठ','सड़सठ','अड़सठ','उनहत्तर','सत्तर','इकहत्तर','बहत्तर','तिहत्तर','चौहत्तर','पचहत्तर','छिहत्तर','सतहत्तर','अट्ठहत्तर','उनासी','अस्सी','इक्यासी','बयासी','तिरासी','चौरासी','पचासी','छियासी','सत्तासी','अट्ठासी','नवासी','नब्बे','इक्यानवे','बानवे','तिरानवे','चौरानवे','पचानवे','छियानवे','सत्तानवे','अट्ठानवे','निन्यानवे'];
+const two=x=>o[x];const three=x=>(Math.floor(x/100)?o[Math.floor(x/100)]+' सौ'+(x%100?' ':''):'')+(x%100?two(x%100):'');
+if(!n)return'शून्य';let s='';const cr=Math.floor(n/1e7),lk=Math.floor(n/1e5)%100,th=Math.floor(n/1e3)%100,r=n%1000;
+if(cr)s+=three(cr)+' करोड़ ';if(lk)s+=two(lk)+' लाख ';if(th)s+=two(th)+' हज़ार ';if(r)s+=three(r);return s.trim()}
+function build(){
+document.getElementById('notes').innerHTML=NOTES.map(([d,c,motif,hi])=>{const q=qty[key(d)]||0;return `<div class="noteCard" style="border-color:${c}">
+<div class="noteArt" style="background:linear-gradient(135deg,${c},${c}bb)" onclick="add(${d},1,0)">
+<div class="rbi">भारतीय रिज़र्व बैंक<small>RESERVE BANK OF INDIA</small></div>
+<div class="denom">${d}</div><div class="denomR">₹${d}</div><div class="portrait">👤</div>
+<div class="hindiAmt">${hi}</div><div class="motif">${motif}<br>भारत · INDIA</div>
+<span class="tapBadge">tap = +1</span>${q?`<span class="countBadge">×${q}</span>`:''}${q>=100?`<span class="bundleBand">${Math.floor(q/100)} BUNDLE</span>`:''}</div>
+<div class="ctrl"><span class="amt">${fmt(d*q)}</span>
+<button class="qchip" onclick="add(${d},1,0)">+1</button><button class="qchip" onclick="add(${d},10,0)">+10</button>
+<button class="qchip bundle" style="background:${c};color:#111" onclick="add(${d},100,0)">${I[lang].bundle}</button>
+${q?`<button class="qchip" onclick="setQ(${d},0,0)">×0</button>`:''}
+<span class="qty"><button onclick="add(${d},-1,0)">−</button><input type="number" min="0" value="${q}" onchange="setQ(${d},this.value,0)"><button onclick="add(${d},1,0)">+</button></span></div></div>`}).join('');
+document.getElementById('coins').innerHTML=COINS.map(([d,c,hi])=>{const q=qty[key(d,1)]||0;return `<div class="noteCard" style="border-color:${c}">
+<div class="coinArt" style="background:radial-gradient(circle,${c},${c}99)" onclick="add(${d},1,1)"><small style="font-size:10px">भारत · INDIA</small>₹${d}<small style="font-size:10px">${hi}</small>${q?`<span class="countBadge" style="right:-8px;top:-6px">×${q}</span>`:''}</div>
+<div class="ctrl"><span class="amt">${fmt(d*q)}</span>
+<button class="qchip" onclick="add(${d},1,1)">+1</button><button class="qchip" onclick="add(${d},10,1)">+10</button><button class="qchip" onclick="add(${d},100,1)">+100</button>
+${q?`<button class="qchip" onclick="setQ(${d},0,1)">×0</button>`:''}
+<span class="qty"><button onclick="add(${d},-1,1)">−</button><input type="number" min="0" value="${q}" onchange="setQ(${d},this.value,1)"><button onclick="add(${d},1,1)">+</button></span></div></div>`}).join('');
+calc()}
+function add(d,delta,coin){const k=key(d,coin);qty[k]=Math.max(0,(qty[k]||0)+delta);if(navigator.vibrate)navigator.vibrate(10);build()}
+function setQ(d,v,coin){qty[key(d,coin)]=Math.max(0,parseInt(v)||0);build()}
+function clearAll(){Object.keys(qty).forEach(k=>qty[k]=0);receiptNo='DRAFT';build()}
+function toggleCoins(){coinsOn=!coinsOn;document.getElementById('coinsWrap').classList.toggle('hidden',!coinsOn);document.getElementById('coinToggle').textContent='Coins: '+(coinsOn?'ON':'OFF');calc()}
+function calc(){const{t,p}=total();
+document.getElementById('grand').textContent=fmt(t);
+document.getElementById('gtLabel').textContent='GRAND TOTAL · '+p+' notes/coins';
+document.getElementById('words').innerHTML=wordsEN(t)+' Rupees Only<br>'+wordsHI(t)+' रुपये मात्र';
+document.getElementById('trayInfo').textContent=p?p+' pieces · '+fmt(t):I[lang].empty;
+let seg='',chips='';
+const addSeg=(d,c,coin)=>{const q=qty[key(d,coin)]||0;if(!q)return;seg+=`<div style="background:${c};width:${t?d*q/t*100:0}%"></div>`;chips+=`<span class="chip" style="background:${c}55">₹${d}${coin?' coin':''} ×${q} = ${fmt(d*q)}</span>`};
+NOTES.forEach(([d,c])=>addSeg(d,c,0));if(coinsOn)COINS.forEach(([d,c])=>addSeg(d,c,1));
+document.getElementById('seg').innerHTML=seg;document.getElementById('trayChips').innerHTML=chips||`<span style="color:#7a8a7d;font-size:13px">${I[lang].empty}</span>`;
+renderReceipt()}
+function lines(){const L=[];NOTES.forEach(([d,c,m])=>{const q=qty[key(d)]||0;if(q)L.push({label:'₹'+d+' · '+m,q,amt:d*q,c})});
+if(coinsOn)COINS.forEach(([d,c])=>{const q=qty[key(d,1)]||0;if(q)L.push({label:'₹'+d+' (Coins)',q,amt:d*q,c})});return L}
+function renderReceipt(){const{t,p}=total();const rf=document.getElementById('receivedFrom').value,pu=document.getElementById('purpose').value;
+document.getElementById('receipt-print').innerHTML=`<div class="receipt"><h3>Currency Counter</h3><div class="c">Salon King / Neha NX, Ambikapur</div>
+<div style="margin-top:10px;font-size:14px">Receipt no.: <b>${receiptNo}</b><br>Date: ${new Date().toLocaleString('en-IN')}${rf?`<br>Received from: <b>${rf}</b>`:''}${pu?`<br>Purpose: ${pu}`:''}</div>
+<table><tr><th>Denomination</th><th>Count</th><th>Amount</th></tr>
+${lines().map(l=>`<tr><td><span class="chip" style="background:${l.c}55">${l.label}</span></td><td>×${l.q}</td><td>${fmt(l.amt)}</td></tr>`).join('')}
+<tr><td><b>Grand Total (${p} pieces)</b></td><td></td><td><b>${fmt(t)}</b></td></tr></table>
+<p style="margin-top:10px">${wordsEN(t)} Rupees Only<br>${wordsHI(t)} रुपये मात्र</p>
+<p style="margin-top:22px">Signature: ______</p></div>`}
+function receiptText(){const{t,p}=total();return 'Currency Counter Receipt ('+receiptNo+')\n'+lines().map(l=>l.label+' x '+l.q+' = '+fmt(l.amt)).join('\n')+'\nGrand Total '+fmt(t)+' ('+p+' pieces)\n'+wordsEN(t)+' Rupees Only\n'+wordsHI(t)+' रुपये मात्र'}
+function shareWA(){window.open('https://wa.me/?text='+encodeURIComponent(receiptText()),'_blank')}
+function shareReceipt(){if(navigator.share)navigator.share({title:'Currency Counter Receipt',text:receiptText()});else{navigator.clipboard&&navigator.clipboard.writeText(receiptText());alert('Receipt copied')}}
+function downloadCSV(){const csv='Denomination,Count,Amount\n'+lines().map(l=>`"${l.label}",${l.q},${l.amt}`).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='currency-counter-receipt.csv';a.click()}
+function saveCount(){const{t,p}=total();if(!t){alert(I[lang].empty);return}
+const hist=JSON.parse(localStorage.getItem('cc-history')||'[]');
+receiptNo='CC-'+Date.now().toString().slice(-6);
+hist.unshift({no:receiptNo,at:new Date().toISOString(),total:t,pieces:p,from:document.getElementById('receivedFrom').value,purpose:document.getElementById('purpose').value,qty:{...qty}});
+localStorage.setItem('cc-history',JSON.stringify(hist));renderReceipt();showTab('receipt')}
+function renderHistory(){const hist=JSON.parse(localStorage.getItem('cc-history')||'[]');
+document.getElementById('histList').innerHTML=hist.length?hist.map((h,i)=>`<div class="histEntry"><b>${h.from||h.no}</b> · ${new Date(h.at).toLocaleString('en-IN')}<br>
+<span style="color:#5b6b5f">${h.purpose||''} ${h.no}</span><div style="float:right;font-weight:900;color:#14532d">${fmt(h.total)}<br><small>${h.pieces} pieces</small></div>
+<div style="clear:both;margin-top:8px"><button class="qchip" onclick="loadHist(${i})">Load</button> <button class="qchip" onclick="delHist(${i})">Delete</button></div></div>`).join('')
+:`<div class="card">${I[lang].noHist}</div>`}
+function loadHist(i){const h=JSON.parse(localStorage.getItem('cc-history')||'[]')[i];Object.keys(qty).forEach(k=>qty[k]=0);Object.assign(qty,h.qty);receiptNo=h.no;build();showTab('count')}
+function delHist(i){const hist=JSON.parse(localStorage.getItem('cc-history')||'[]');hist.splice(i,1);localStorage.setItem('cc-history',JSON.stringify(hist));renderHistory()}
+function showTab(tab){['count','receipt','history'].forEach(x=>{document.getElementById('view-'+x).classList.toggle('hidden',x!==tab);document.getElementById('tab-'+x).classList.toggle('on',x===tab)});
+if(tab==='history')renderHistory();if(tab==='receipt')renderReceipt();window.scrollTo({top:0,behavior:'smooth'})}
+function setLang(l){lang=l;localStorage.setItem('cc-lang-v2',l);['en','hi','hinglish'].forEach(x=>document.getElementById('l-'+x).classList.toggle('on',x===l));
+document.querySelectorAll('[data-i]').forEach(el=>{const k=el.getAttribute('data-i');if(I[lang][k])el.textContent=I[lang][k]});build()}
+document.getElementById('receivedFrom').addEventListener('input',renderReceipt);
+document.getElementById('purpose').addEventListener('input',renderReceipt);
+let adIdx=0,adPause=false;const track=document.getElementById('adtrack');
+track.addEventListener('pointerdown',()=>{adPause=true;setTimeout(()=>adPause=false,8000)});
+setInterval(()=>{if(adPause||matchMedia('(prefers-reduced-motion: reduce)').matches)return;adIdx=(adIdx+1)%3;track.scrollTo({left:adIdx*track.clientWidth,behavior:'smooth'});
+document.querySelectorAll('#addots i').forEach((d,i)=>d.classList.toggle('on',i===adIdx))},3500);
+setLang(lang);
+</script></body></html>
